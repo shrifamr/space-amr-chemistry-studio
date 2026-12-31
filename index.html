@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Amr — Industrial Chemistry & Process Studio</title>
+  <meta name="theme-color" content="#121210" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta name="description" content="Space Amr — Offline-first Chemistry & Chemical Engineering Studio with 32 live interactive labs, OmniSolver Pro, 3D VSEPR, 2D SMILES editor, Curve Fitting, Spectral Pro, and Scenario Optimizer." />
+  <meta name="theme-color" content="#6c8eb5" />
+  <meta property="og:title" content="Space Amr — Chemistry & Chemical Engineering Studio" />
+  <meta property="og:description" content="32 interactive labs, offline JSON databases, OmniSolver Pro, 3D VSEPR, Curve Fitting, 2D ChemDraw, FT-IR/NMR Pro & Aspen-style Optimizer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="preview.svg" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-label="Space Amr" style="display:grid;place-items:center;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6.2L4.9 18.1A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.7-2.9L14 9.2V3"/>
+            <path d="M7.5 15h9"/>
+            <circle cx="10.5" cy="17.8" r="0.8" fill="currentColor" stroke="none"/>
+            <circle cx="14" cy="17.2" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1><span data-i18n="title">Space Amr</span><span class="badge">32 LIVE LABS</span></h1>
+          <p data-i18n="subtitle">Industrial Chemistry, Petroleum, Process & Simulation Studio — Offline & Instant</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="sidebarToggleBtn" title="Toggle Sidebar">☰ Labs</button>
+        <button class="btn" id="themeBtn" title="Toggle Dark/Light Theme">☀️ Light</button>
+        <button class="btn" id="langBtn">العربية</button>
+        <button class="btn" id="saveSnapBtn" data-i18n="saveSnap">📌 Save Snapshot</button>
+        <button class="btn btn-primary" id="exportBtn" data-i18n="exportCsv">Export CSV</button>
+      </div>
+      <a href="docs/database.html" class="btn" style="font-size:11.5px;padding:5px 10px;text-decoration:none;white-space:nowrap;" title="Offline Chemical Database">📚 DB</a>
+  <a href="docs/guide.html" class="btn" style="font-size:11.5px;padding:5px 10px;text-decoration:none;white-space:nowrap;" title="Documentation &amp; Equations Guide">📖 Docs</a>
+  </header>
+
+    <div class="omni-box">
+      <div class="omni-row">
+        <input type="text" id="omniInput" placeholder="⚡ OmniSolver Pro: redox/ionic eq | stoich 10g Fe + 5g O2 -> Fe2O3 | vdw CO2 T=300 V=0.5 | gibbs dH=-92.4 dS=-0.198 T=500 | nernst E0=1.1 n=2 Q=10 | calc ..." />
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);white-space:nowrap;cursor:pointer;" title="Automatically replace wrong equations with the corrected version">
+          <input type="checkbox" id="omniAutoFix" checked /> Auto-Fix
+        </label>
+        <button class="btn btn-primary" id="omniRunBtn">Solve</button>
+      </div>
+      <div class="omni-chips" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;">
+<span class="omni-chip" data-q="MnO4- + Fe2+ + H+ -> Mn2+ + Fe3+ + H2O">Redox Balance</span>
+        <span class="omni-chip" data-q="stoich 10g Fe + 5g O2 -> Fe2O3">Limiting Reagent</span>
+        <span class="omni-chip" data-q="gibbs dH=-92.4 dS=-0.198 T=500">Gibbs &amp; Keq</span>
+        <span class="omni-chip" data-q="check 2H2 + O2 -> H2O">Check &amp; Fix Eq</span>
+        <span class="omni-chip" data-q="check 2+2=5">Check Math</span>
+        <button class="btn" id="omniMoreChipsBtn" type="button" style="font-size:11px;padding:3px 10px;border-radius:5px;">▸ All Examples (30)</button>
+      </div>
+      <div id="omniMoreDrawer" style="display:none;margin-top:10px;padding:10px;border-radius:6px;background:rgba(0,0,0,0.2);border:1px solid var(--border);flex-wrap:wrap;gap:6px;">
+        <span class="omni-chip" data-q="weak acid C=0.05 pKa=4.76">Exact Weak Acid pH</span>
+        <span class="omni-chip" data-q="vdw CO2 T=300 V=0.5">van der Waals CO₂</span>
+        <span class="omni-chip" data-q="nernst E0=1.10 n=2 Q=10 T=298.15">Nernst Cell</span>
+        <span class="omni-chip" data-q="faraday I=5 t=3600 n=2 M=63.546">Faraday Electrolysis</span>
+        <span class="omni-chip" data-q="reactor order=2 k=0.2 F0=1 C0=1 X=0.8">CSTR vs PFR</span>
+        <span class="omni-chip" data-q="arrhenius A=1e11 Ea=75000 T=350">Arrhenius k</span>
+        <span class="omni-chip" data-q="buffer pKa=4.76 acid=0.1 base=0.15">Buffer &amp; β</span>
+        <span class="omni-chip" data-q="calc -log10(1.8e-5) + exp(-5000/(R*298))">Sci Calc</span>
+        <span class="omni-chip" data-q="ice K=1.8e-5 A0=0.1">ICE Table</span>
+        <span class="omni-chip" data-q="ksp Ksp=1.1e-12 x=1 y=2">Ksp Solubility</span>
+        <span class="omni-chip" data-q="clausius P1=1 T1=373.15 dH=40700 T2=353.15">Clausius–Clapeyron</span>
+        <span class="omni-chip" data-q="raoult xA=0.6 PA=760 PB=420">Raoult VLE</span>
+        <span class="omni-chip" data-q="colligative i=2 m=0.5 Kb=0.512 Kf=1.86">ΔTb / ΔTf</span>
+        <span class="omni-chip" data-q="osmotic i=1 M=0.15 T=298.15">Osmotic Π</span>
+        <span class="omni-chip" data-q="beer e=15000 b=1 C=2e-5">Beer–Lambert</span>
+        <span class="omni-chip" data-q="rydberg n1=2 n2=3 Z=1">Rydberg λ</span>
+        <span class="omni-chip" data-q="photon nm=500">Photon E</span>
+        <span class="omni-chip" data-q="debroglie m=9.109e-31 v=2.2e6">de Broglie</span>
+        <span class="omni-chip" data-q="decay N0=100 tHalf=5730 t=11460">Nuclear Decay</span>
+        <span class="omni-chip" data-q="graham M1=2 M2=32">Graham Effusion</span>
+        <span class="omni-chip" data-q="hess prod=-393.5*2+-285.8*3 react=-84.7*1">Hess ΔH°rxn</span>
+        <span class="omni-chip" data-q="ionic C=0.01 z1=1 z2=2">Debye–Hückel</span>
+        <span class="omni-chip" data-q="yield actual=8.4 theo=10 mwProd=46 mwAll=60">Yield &amp; Atom%</span>
+        <span class="omni-chip" data-q="gas density M=28.97 P=1 T=298.15">Gas Density</span>
+        <span class="omni-chip" data-q="check dG = dH + T*dS">Check Law</span>
+      </div>
+      <div class="omni-out" id="omniOut">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div class="omni-title" id="omniTitle"></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" id="omniSaveNbBtn" style="padding:3px 10px;font-size:11px;">📌 Save</button>
+            <button class="btn" id="omniCopyBtn" style="padding:3px 10px;font-size:11px;">Copy</button>
+          </div>
+        </div>
+        <div class="omni-main" id="omniMain" style="white-space:pre-wrap;"></div>
+        <div class="omni-sub" id="omniSub" style="white-space:pre-wrap;line-height:1.55;"></div>
+        <div class="wf-bar" id="omniWorkflow"></div>
+        <div id="omniHistWrap" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:11px;color:var(--muted);">Recent OmniSolver History (last 20)</span>
+            <button class="btn" id="omniHistClearBtn" style="padding:2px 8px;font-size:10px;">Clear</button>
+          </div>
+          <div id="omniHistList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar-rail">
+        <div class="nav-toolbar" style="flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:0;border:none;background:transparent;">
+      <div class="search-box"><input type="text" id="labSearch" placeholder="Search 29 labs… (Ctrl+K)" /></div>
+      <div class="cat-pills">
+        <button class="cat-pill active" data-cat="all">All (29)</button>
+        <button class="cat-pill" data-cat="industrial">Industrial</button>
+        <button class="cat-pill" data-cat="analytical">Analytical</button>
+        <button class="cat-pill" data-cat="physical">Physical</button>
+        <button class="cat-pill" data-cat="organic">Organic & Quantum</button>
+        <button class="cat-pill" data-cat="reference">Tools & Log</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="petroleum" data-cat="industrial" data-i18n="tabPetroleum">🛢️ Petroleum & Refinery</button>
+      <button class="tab" data-tab="vle" data-cat="industrial" data-i18n="tabVle">🌡️ Antoine & VLE</button>
+      <button class="tab" data-tab="kinetics" data-cat="physical" data-i18n="tabKinetics">⚡ Kinetics & Arrhenius</button>
+      <button class="tab" data-tab="reactor" data-cat="industrial" data-i18n="tabReactor">🏭 CSTR vs PFR</button>
+      <button class="tab" data-tab="thermo" data-cat="industrial" data-i18n="tabThermo">🔥 Thermo & Carnot</button>
+      <button class="tab" data-tab="titration" data-cat="analytical" data-i18n="tabTitration">🧪 Titration</button>
+      <button class="tab" data-tab="realgas" data-cat="physical" data-i18n="tabRealGas">💨 Real Gas P–V</button>
+      <button class="tab" data-tab="speciation" data-cat="analytical" data-i18n="tabSpeciation">📊 Polyprotic pH</button>
+      <button class="tab" data-tab="industrial" data-cat="analytical" data-i18n="tabIndustrial">🎯 Uncertainty & Water</button>
+      <button class="tab" data-tab="tools" data-cat="reference" data-i18n="tabTools">⚗️ Formula & Units</button>
+      <button class="tab" data-tab="electro" data-cat="physical" data-i18n="tabElectro">🔋 Electrochem & Nernst</button>
+      <button class="tab" data-tab="spectro" data-cat="analytical" data-i18n="tabSpectro">🌈 Beer–Lambert & UV</button>
+      <button class="tab" data-tab="organic" data-cat="organic" data-i18n="tabOrganic">🧬 Organic & Green</button>
+      <button class="tab" data-tab="solubility" data-cat="analytical" data-i18n="tabSolubility">💎 Buffers & Ksp</button>
+      <button class="tab" data-tab="quantum" data-cat="organic" data-i18n="tabQuantum">⚛️ Quantum & Spectra</button>
+      <button class="tab" data-tab="maxwell" data-cat="physical" data-i18n="tabMaxwell">📈 Maxwell & Safety</button>
+      <button class="tab" data-tab="ptable" data-cat="reference" data-i18n="tabPtable">🧬 Periodic Table (118)</button>
+      <button class="tab" data-tab="balancer" data-cat="reference" data-i18n="tabBalancer">⚖️ Equation Balancer</button>
+      <button class="tab" data-tab="vsepr" data-cat="organic">🧬 VSEPR 3D</button>
+      <button class="tab" data-tab="distill" data-cat="industrial">🗼 McCabe–Thiele</button>
+      <button class="tab" data-tab="pathway" data-cat="physical">📈 Reaction Pathway</button>
+      <button class="tab" data-tab="hxflow" data-cat="industrial">🔥 HX &amp; Pipe Flow</button>
+      <button class="tab" data-tab="irnmr" data-cat="organic">🔬 IR / NMR Analyzer</button>
+      <button class="tab" data-tab="quiz" data-cat="reference">🏆 Pro Challenge</button>
+      <button class="tab" data-tab="biochem" data-cat="analytical">🧬 Enzyme Kinetics</button>
+      <button class="tab" data-tab="phasediag" data-cat="physical">🧊 Phase Diagram</button>
+      <button class="tab" data-tab="materials" data-cat="industrial">📦 Polymer &amp; Crystal</button>
+      <button class="tab" data-tab="bench" data-cat="analytical">🛡 Bench Prep &amp; Safety</button>
+      <button class="tab" data-tab="curvefit" data-cat="analytical">📈 Curve Fit &amp; CSV</button>
+      <button class="tab" data-tab="chemdraw" data-cat="organic">⬡ 2D Draw &amp; SMILES</button>
+      <button class="tab" data-tab="optimizer" data-cat="industrial">🎛 Scenario Optimizer</button>
+      <button class="tab" data-tab="notebook" data-cat="reference" data-i18n="tabNotebook">📒 Lab Notebook</button>
+    </nav>
+
+    <!-- 1. PETROLEUM & REFINERY -->
+      </aside>
+      <main class="main-stage">
+    <section class="panel active" id="panel-petroleum">
+      <div class="card">
+        <h2 data-i18n="controls">Refinery Blending & TAN</h2>
+        <div class="control"><div class="control-top"><label>Crude Stream 1 (°API)</label><span class="val" id="pApi1Val">38°</span></div><input type="range" id="pApi1" min="10" max="60" step="0.5" value="38" /></div>
+        <div class="control"><div class="control-top"><label>Stream 1 Volume (bbl)</label><span class="val" id="pV1Val">600</span></div><input type="range" id="pV1" min="100" max="1500" step="50" value="600" /></div>
+        <div class="control"><div class="control-top"><label>Crude Stream 2 (°API)</label><span class="val" id="pApi2Val">22°</span></div><input type="range" id="pApi2" min="10" max="60" step="0.5" value="22" /></div>
+        <div class="control"><div class="control-top"><label>Stream 2 Volume (bbl)</label><span class="val" id="pV2Val">400</span></div><input type="range" id="pV2" min="100" max="1500" step="50" value="400" /></div>
+        <div class="section-divider"></div>
+        <div class="control"><div class="control-top"><label>TAN Titration V−B (mL KOH)</label><span class="val" id="pTanVVal">2.0 mL</span></div><input type="range" id="pTanV" min="0" max="15" step="0.1" value="2.0" /></div>
+        <div class="control"><div class="control-top"><label>KOH Normality N (eq/L)</label><span class="val" id="pTanNVal">0.10</span></div><input type="range" id="pTanN" min="0.01" max="0.5" step="0.01" value="0.10" /></div>
+        <div class="control"><div class="control-top"><label>Sample Mass m (g)</label><span class="val" id="pTanMVal">10 g</span></div><input type="range" id="pTanM" min="1" max="25" step="0.5" value="10" /></div>
+        <p class="hint">Volume-weighted SG₆₀°F crude blending + Total Acid Number (TAN = (V−B)×N×56.1/m). Crude classification follows industry API & TAN thresholds.</p>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Blended API</div><div class="k-val" id="pBlendApi">—</div><div class="k-sub" id="pGrade">—</div></div>
+          <div class="kpi"><div class="k-label">Blended SG₆₀°F</div><div class="k-val" id="pBlendSg">—</div><div class="k-sub" id="pDensity">—</div></div>
+          <div class="kpi"><div class="k-label">Total Acid Number</div><div class="k-val" id="pTan">—</div><div class="k-sub" id="pTanGrade">—</div></div>
+          <div class="kpi"><div class="k-label">Total Blend Vol</div><div class="k-val" id="pTotV">—</div><div class="k-sub">barrels</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="petroCanvas"></canvas></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--cyan)"></i>°API vs Specific Gravity Curve</span>
+          <span><i class="dot" style="background:var(--amber)"></i>Stream 1 & 2</span>
+          <span><i class="dot" style="background:var(--emerald)"></i>Optimal Blend Point</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ANTOINE & VLE -->
+    <section class="panel" id="panel-vle">
+      <div class="card">
+        <h2 data-i18n="controls">Distillation & Vapor Pressure</h2>
+        <div class="control">
+          <div class="control-top"><label>Industrial Solvent (NIST Antoine)</label></div>
+          <select id="vSub">
+            <option value="water">Water (H₂O)</option>
+            <option value="ethanol">Ethanol (C₂H₅OH)</option>
+            <option value="methanol">Methanol (CH₃OH)</option>
+            <option value="acetone">Acetone (C₃H₆O)</option>
+            <option value="benzene">Benzene (C₆H₆)</option>
+            <option value="toluene">Toluene (C₇H₈)</option>
+            <option value="hexane">n-Hexane (C₆H₁₄)</option>
+          </select>
+        </div>
+        <div class="control"><div class="control-top"><label>Temperature T (°C)</label><span class="val" id="vTVal">75 °C</span></div><input type="range" id="vT" min="0" max="135" step="1" value="75" /></div>
+        <div class="control"><div class="control-top"><label>Operating Pressure P (mmHg)</label><span class="val" id="vPVal">760 mmHg</span></div><input type="range" id="vP" min="50" max="1500" step="10" value="760" /></div>
+        <p class="hint">Uses published Antoine constants log₁₀(P<sub>mmHg</sub>) = A − B/(C + T<sub>°C</sub>). Adjust operating pressure to see vacuum/pressurized boiling points instantly.</p>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Vapor Pressure P<sub>sat</sub></div><div class="k-val" id="vPsat">—</div><div class="k-sub" id="vPsatAtm">—</div></div>
+          <div class="kpi"><div class="k-label">Normal BP (760 mmHg)</div><div class="k-val" id="vBpNorm">—</div><div class="k-sub">1.00 atm</div></div>
+          <div class="kpi"><div class="k-label">BP at Selected P</div><div class="k-val" id="vBpOp">—</div><div class="k-sub" id="vState">—</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="vleCanvas"></canvas></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--cyan)"></i>Vapor Pressure Curve P<sub>sat</sub>(T)</span>
+          <span><i class="dot" style="background:var(--coral)"></i>Operating Point</span>
+          <span><i class="dot" style="background:var(--emerald)"></i>760 mmHg Reference</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KINETICS & ARRHENIUS -->
+    <section class="panel" id="panel-kinetics">
+      <div class="card">
+        <h2 data-i18n="controls">Reaction Kinetics & E<sub>a</sub></h2>
+        <div class="control"><div class="control-top"><label>Reaction Order n</label><span class="val" id="kNVal">1.0</span></div><input type="range" id="kN" min="0" max="2.5" step="0.5" value="1.0" /></div>
+        <div class="control"><div class="control-top"><label>Initial [A]₀ (mol/L)</label><span class="val" id="kA0Val">1.0 M</span></div><input type="range" id="kA0" min="0.2" max="5.0" step="0.1" value="1.0" /></div>
+        <div class="control"><div class="control-top"><label>Rate Constant k (at 300 K)</label><span class="val" id="kKVal">0.08</span></div><input type="range" id="kK" min="0.01" max="0.40" step="0.01" value="0.08" /></div>
+        <div class="section-divider"></div>
+        <div class="control"><div class="control-top"><label>Activation Energy E<sub>a</sub> (kJ/mol)</label><span class="val" id="kEaVal">50 kJ/mol</span></div><input type="range" id="kEa" min="15" max="120" step="1" value="50" /></div>
+        <div class="control"><div class="control-top"><label>Reactor Temp T (K)</label><span class="val" id="kTVal">320 K</span></div><input type="range" id="kT" min="270" max="450" step="2" value="320" /></div>
+        <p class="hint">Couples Arrhenius scaling k(T) = k₃₀₀·exp[−E<sub>a</sub>/R·(1/T − 1/300)] directly into the concentration decay curve [A](t)!</p>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Effective k(T)</div><div class="k-val" id="kEff">—</div><div class="k-sub" id="kBoost">—</div></div>
+          <div class="kpi"><div class="k-label">Half-life t<sub>½</sub></div><div class="k-val" id="kHalf">—</div><div class="k-sub">seconds</div></div>
+          <div class="kpi"><div class="k-label">[A] at t = 20 s</div><div class="k-val" id="kA20">—</div><div class="k-sub">mol/L</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="kinCanvas"></canvas></div>
+        <div class="legend">
+          <span><i class="dot" style="background:#94a3b8"></i>Baseline at 300 K</span>
+          <span><i class="dot" style="background:var(--cyan)"></i>Accelerated at T (Arrhenius)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CSTR vs PFR -->
+    <section class="panel" id="panel-reactor">
+      <div class="card">
+        <h2 data-i18n="controls">Reactor Sizing</h2>
+        <div class="control"><div class="control-top"><label>Target Conversion X</label><span class="val" id="rXVal">80%</span></div><input type="range" id="rX" min="0.10" max="0.95" step="0.01" value="0.80" /></div>
+        <div class="control"><div class="control-top"><label>Reaction Order n</label><span class="val" id="rNVal">1.0</span></div><input type="range" id="rN" min="0.0" max="3.0" step="0.1" value="1.0" /></div>
+        <div class="control"><div class="control-top"><label>Flow Rate v₀ (L/s)</label><span class="val" id="rV0Val">2.0 L/s</span></div><input type="range" id="rV0" min="0.5" max="10.0" step="0.5" value="2.0" /></div>
+        <div class="control"><div class="control-top"><label>Feed C<sub>A0</sub> (mol/L)</label><span class="val" id="rCa0Val">1.5 M</span></div><input type="range" id="rCa0" min="0.2" max="5.0" step="0.1" value="1.5" /></div>
+        <div class="control"><div class="control-top"><label>Rate Constant k</label><span class="val" id="rKVal">0.10</span></div><input type="range" id="rK" min="0.01" max="0.50" step="0.01" value="0.10" /></div>
+        <p class="hint">Exact isothermal CSTR sizing vs. Simpson numerical integration for PFR. Watch the CSTR penalty grow dramatically at high conversions.</p>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">CSTR Volume</div><div class="k-val" id="rCstr">—</div><div class="k-sub" id="rTauC">—</div></div>
+          <div class="kpi"><div class="k-label">PFR Volume</div><div class="k-val" id="rPfr">—</div><div class="k-sub" id="rTauP">—</div></div>
+          <div class="kpi"><div class="k-label">CSTR / PFR Ratio</div><div class="k-val" id="rRatio">—</div><div class="k-sub">volume penalty</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="reactorCanvas"></canvas></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--coral)"></i>CSTR Volume vs X</span>
+          <span><i class="dot" style="background:var(--emerald)"></i>PFR Volume vs X</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THERMO & CARNOT -->
+    <section class="panel" id="panel-thermo">
+      <div class="card">
+        <h2 data-i18n="controls">Heat Engines & Mixing</h2>
+        <div class="control"><div class="control-top"><label>Hot Reservoir T<sub>h</sub> (K)</label><span class="val" id="thThVal">800 K</span></div><input type="range" id="thTh" min="350" max="1500" step="10" value="800" /></div>
+        <div class="control"><div class="control-top"><label>Cold Reservoir T<sub>c</sub> (K)</label><span class="val" id="thTcVal">300 K</span></div><input type="range" id="thTc" min="200" max="700" step="10" value="300" /></div>
+        <div class="control"><div class="control-top"><label>Heat Input Q<sub>in</sub> (kJ)</label><span class="val" id="thQVal">500 kJ</span></div><input type="range" id="thQ" min="50" max="2000" step="25" value="500" /></div>
+        <div class="control"><div class="control-top"><label>Actual Work Fraction (% of Carnot)</label><span class="val" id="thRelVal">65%</span></div><input type="range" id="thRel" min="10" max="100" step="1" value="65" /></div>
+        <div class="section-divider"></div>
+        <div class="control"><div class="control-top"><label>Hot Water Stream (°C / kg)</label><span class="val" id="thMixHVal">85 °C / 4 kg</span></div><input type="range" id="thMixT" min="40" max="100" step="1" value="85" /></div>
+        <div class="control"><div class="control-top"><label>Hot Stream Mass (kg)</label><span class="val" id="thMixMVal">4.0 kg</span></div><input type="range" id="thMixM" min="1" max="10" step="0.5" value="4" /></div>
+        <p class="hint">Compares theoretical Carnot upper bound η<sub>max</sub> = 1 − T<sub>c</sub>/T<sub>h</sub> with real plant work output and irreversibility (lost work).</p>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Carnot η<sub>max</sub></div><div class="k-val" id="thEtaMax">—</div><div class="k-sub">reversible limit</div></div>
+          <div class="kpi"><div class="k-label">Actual Efficiency</div><div class="k-val" id="thEtaAct">—</div><div class="k-sub" id="thWork">—</div></div>
+          <div class="kpi"><div class="k-label">Rejected Heat</div><div class="k-val" id="thQrej">—</div><div class="k-sub">to cold sink</div></div>
+          <div class="kpi"><div class="k-label">Adiabatic Mix T</div><div class="k-val" id="thMixOut">—</div><div class="k-sub">vs 2 kg @ 20 °C</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="thermoCanvas"></canvas></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--emerald)"></i>Useful Work Output (kJ)</span>
+          <span><i class="dot" style="background:var(--amber)"></i>Irreversibility / Lost Work</span>
+          <span><i class="dot" style="background:var(--coral)"></i>Carnot Waste Heat</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TITRATION -->
+    <section class="panel" id="panel-titration">
+      <div class="card">
+        <h2 data-i18n="controls">Parameters</h2>
+        <div class="toggle-row">
+          <button class="chip-btn active" id="acidWeakBtn">Weak Acid</button>
+          <button class="chip-btn" id="acidStrongBtn">Strong Acid</button>
+        </div>
+        <div class="control"><div class="control-top"><label>Acid Conc. C<sub>a</sub> (mol/L)</label><span class="val" id="tCaVal">0.10 M</span></div><input type="range" id="tCa" min="0.01" max="0.50" step="0.01" value="0.10" /></div>
+        <div class="control"><div class="control-top"><label>Acid Volume V<sub>a</sub> (mL)</label><span class="val" id="tVaVal">25 mL</span></div><input type="range" id="tVa" min="5" max="100" step="1" value="25" /></div>
+        <div class="control"><div class="control-top"><label>Base Conc. C<sub>b</sub> (mol/L)</label><span class="val" id="tCbVal">0.10 M</span></div><input type="range" id="tCb" min="0.01" max="0.50" step="0.01" value="0.10" /></div>
+        <div class="control" id="pkaWrap"><div class="control-top"><label>Acid pK<sub>a</sub></label><span class="val" id="tPkaVal">4.75</span></div><input type="range" id="tPka" min="1.5" max="10.0" step="0.05" value="4.75" /></div>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Equivalence Vol</div><div class="k-val" id="tEqVol">—</div><div class="k-sub">stoichiometric</div></div>
+          <div class="kpi"><div class="k-label">Equivalence pH</div><div class="k-val" id="tEqPh">—</div><div class="k-sub" id="tIndicator">—</div></div>
+          <div class="kpi"><div class="k-label">Half-Eq Point</div><div class="k-val" id="tHalfVol">—</div><div class="k-sub">pH = pK<sub>a</sub></div></div>
+          <div class="kpi"><div class="k-label">Initial pH</div><div class="k-val" id="tInitPh">—</div><div class="k-sub">0 mL base</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="titrationCanvas"></canvas></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--cyan)"></i>pH Curve</span>
+          <span><i class="dot" style="background:var(--coral)"></i>Equivalence Point</span>
+          <span><i class="dot" style="background:var(--amber)"></i>Half-Equivalence</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. REAL GAS P-V -->
+    <section class="panel" id="panel-realgas">
+      <div class="card">
+        <h2 data-i18n="controls">Parameters</h2>
+        <div class="control"><div class="control-top"><label>Gas Species</label></div>
+          <select id="gSpecies">
+            <option value="CO2">CO₂ (Carbon Dioxide)</option><option value="CH4">CH₄ (Methane)</option>
+            <option value="N2">N₂ (Nitrogen)</option><option value="O2">O₂ (Oxygen)</option>
+            <option value="H2">H₂ (Hydrogen)</option><option value="NH3">NH₃ (Ammonia)</option><option value="H2O">H₂O (Steam)</option>
+          </select>
+        </div>
+        <div class="control"><div class="control-top"><label>Temperature T (K)</label><span class="val" id="gTVal">300 K</span></div><input type="range" id="gT" min="150" max="800" step="5" value="300" /></div>
+        <div class="control"><div class="control-top"><label>Moles n (mol)</label><span class="val" id="gNVal">1.0 mol</span></div><input type="range" id="gN" min="0.2" max="3.0" step="0.1" value="1.0" /></div>
+        <div class="control"><div class="control-top"><label>Max Volume V<sub>max</sub> (L)</label><span class="val" id="gVmaxVal">2.0 L</span></div><input type="range" id="gVmax" min="0.8" max="6.0" step="0.2" value="2.0" /></div>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Ideal P</div><div class="k-val" id="gIdeal">—</div><div class="k-sub">Z = 1.000</div></div>
+          <div class="kpi"><div class="k-label">van der Waals</div><div class="k-val" id="gVdw">—</div><div class="k-sub" id="gVdwZ">—</div></div>
+          <div class="kpi"><div class="k-label">Peng–Robinson</div><div class="k-val" id="gPr">—</div><div class="k-sub" id="gPrZ">—</div></div>
+          <div class="kpi"><div class="k-label">Deviation (PR)</div><div class="k-val" id="gDev">—</div><div class="k-sub">vs Ideal</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="pvCanvas"></canvas></div>
+        <div class="legend">
+          <span><i class="dot" style="background:#94a3b8"></i>Ideal Gas</span>
+          <span><i class="dot" style="background:var(--cyan)"></i>van der Waals</span>
+          <span><i class="dot" style="background:var(--amber)"></i>Peng–Robinson</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. POLYPROTIC SPECIATION -->
+    <section class="panel" id="panel-speciation">
+      <div class="card">
+        <h2 data-i18n="controls">Parameters</h2>
+        <div class="control"><div class="control-top"><label>Polyprotic System</label></div>
+          <select id="sAcid">
+            <option value="H3PO4">H₃PO₄ — Phosphoric (2.15, 7.20, 12.35)</option>
+            <option value="H2CO3">H₂CO₃ — Carbonic (6.35, 10.33)</option>
+            <option value="H2SO3">H₂SO₃ — Sulfurous (1.85, 7.20)</option>
+            <option value="Citric">Citric Acid (3.13, 4.76, 6.40)</option>
+          </select>
+        </div>
+        <div class="control"><div class="control-top"><label>Sample pH Scrubber</label><span class="val" id="sPhVal">7.20</span></div><input type="range" id="sPh" min="0" max="14" step="0.05" value="7.20" /></div>
+        <div id="specBars" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <div class="kpis" id="specKpis"></div>
+        <div class="canvas-wrap"><canvas id="specCanvas"></canvas></div>
+        <div class="legend" id="specLegend"></div>
+      </div>
+    </section>
+
+    <!-- 9. UNCERTAINTY & WATER TREATMENT -->
+    <section class="panel" id="panel-industrial">
+      <div class="card">
+        <h2>Uncertainty Budget (q = mc<sub>p</sub>ΔT)</h2>
+        <div class="control"><div class="control-top"><label>Mass uncertainty ±u(m) (g)</label><span class="val" id="uMVal">0.10 g</span></div><input type="range" id="uM" min="0.01" max="2.0" step="0.01" value="0.10" /></div>
+        <div class="control"><div class="control-top"><label>c<sub>p</sub> uncertainty ±u(c<sub>p</sub>)</label><span class="val" id="uCpVal">0.01</span></div><input type="range" id="uCp" min="0.0" max="0.2" step="0.005" value="0.01" /></div>
+        <div class="control"><div class="control-top"><label>Temp uncertainty ±u(T) (°C)</label><span class="val" id="uTVal">0.15 °C</span></div><input type="range" id="uT" min="0.01" max="1.0" step="0.01" value="0.15" /></div>
+        <div class="section-divider"></div>
+        <h2>Water Hardness (as CaCO₃)</h2>
+        <div class="control"><div class="control-top"><label>Calcium Ca²⁺ (mg/L)</label><span class="val" id="wCaVal">40 mg/L</span></div><input type="range" id="wCa" min="0" max="200" step="2" value="40" /></div>
+        <div class="control"><div class="control-top"><label>Magnesium Mg²⁺ (mg/L)</label><span class="val" id="wMgVal">12 mg/L</span></div><input type="range" id="wMg" min="0" max="100" step="1" value="12" /></div>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Heat q ± u(q)</div><div class="k-val" id="uResult">—</div><div class="k-sub" id="uRelPct">—</div></div>
+          <div class="kpi"><div class="k-label">Total Hardness</div><div class="k-val" id="wHard">—</div><div class="k-sub" id="wClass">—</div></div>
+        </div>
+        <h2>Variance Contribution Breakdown (Which Instrument Drives Error?)</h2>
+        <div id="uBars" style="margin-bottom:20px"></div>
+        <div class="section-divider"></div>
+        <h2>Water Treatment Classification Scale</h2>
+        <div class="bar-row"><span class="el">Ca²⁺</span><div class="bar-track"><div class="bar-fill" id="wCaBar" style="background:var(--cyan)"></div></div><span class="bar-pct" id="wCaContribution">—</span></div>
+        <div class="bar-row"><span class="el">Mg²⁺</span><div class="bar-track"><div class="bar-fill" id="wMgBar" style="background:var(--emerald)"></div></div><span class="bar-pct" id="wMgContribution">—</span></div>
+        <p class="hint">Standard water treatment formula: Hardness = 2.497·[Ca²⁺] + 4.118·[Mg²⁺] mg/L as CaCO₃. Analytical uncertainty uses exact Gaussian partial derivatives at m=100 g, c<sub>p</sub>=4.184 J/g·K, ΔT=10 °C.</p>
+      </div>
+    </section>
+
+    <!-- 10. FORMULA & SMART UNITS -->
+    <section class="panel" id="panel-tools">
+      <div class="card">
+        <h2>Formula Molar Mass (CIAAW 2024)</h2>
+        <div class="control"><div class="control-top"><label>Chemical Formula (nested & hydrates OK)</label></div><input type="text" id="fInput" value="CuSO4·5H2O" /></div>
+        <div class="kpis" style="margin-top:10px"><div class="kpi"><div class="k-label">Molar Mass</div><div class="k-val" id="fMass">—</div><div class="k-sub">g/mol</div></div></div>
+        <div id="fError" class="error-msg"></div>
+        <div id="fBars"></div>
+      </div>
+      <div class="card">
+        <h2>Smart Dimensional Unit Converter</h2>
+        <div class="kpis" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="control" style="margin:0"><div class="control-top"><label>Value</label></div><input type="number" id="uVal" value="1" step="any" /></div>
+          <div class="control" style="margin:0"><div class="control-top"><label>From</label></div><select id="uFrom"></select></div>
+          <div class="control" style="margin:0"><div class="control-top"><label>To</label></div><select id="uTo"></select></div>
+        </div>
+        <div class="kpi" style="margin-top:14px">
+          <div class="k-label">Converted Result</div>
+          <div class="k-val" id="uOut" style="font-size:1.45rem;color:var(--emerald)">—</div>
+          <div class="k-sub" id="uDim">—</div>
+        </div>
+        <div id="uError" class="error-msg"></div>
+      </div>
+    </section>
+
+    <!-- 11. ELECTROCHEMISTRY & NERNST -->
+    <section class="panel" id="panel-electro">
+      <div class="card">
+        <h2>Galvanic Cell & Faraday Electrolysis</h2>
+        <div class="control"><div class="control-top"><label>E° Cathode (V)</label><span class="val" id="elCatVal">+0.34 V</span></div><input type="range" id="elCat" min="-2.5" max="2.5" step="0.02" value="0.34" /></div>
+        <div class="control"><div class="control-top"><label>E° Anode (V)</label><span class="val" id="elAnVal">-0.76 V</span></div><input type="range" id="elAn" min="-2.5" max="2.5" step="0.02" value="-0.76" /></div>
+        <div class="control"><div class="control-top"><label>Electrons n</label><span class="val" id="elNVal">2</span></div><input type="range" id="elN" min="1" max="6" step="1" value="2" /></div>
+        <div class="control"><div class="control-top"><label>log₁₀(Q) Quotient</label><span class="val" id="elQVal">0.0</span></div><input type="range" id="elQ" min="-6" max="6" step="0.2" value="0" /></div>
+        <div class="control"><div class="control-top"><label>Temperature T (K)</label><span class="val" id="elTVal">298 K</span></div><input type="range" id="elT" min="250" max="400" step="2" value="298" /></div>
+        <div class="section-divider"></div>
+        <div class="control"><div class="control-top"><label>Electrolysis Current I (A)</label><span class="val" id="elIVal">2.0 A</span></div><input type="range" id="elI" min="0.1" max="10" step="0.1" value="2.0" /></div>
+        <div class="control"><div class="control-top"><label>Time t (min)</label><span class="val" id="elTimeVal">30 min</span></div><input type="range" id="elTime" min="1" max="180" step="1" value="30" /></div>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">E°<sub>cell</sub></div><div class="k-val" id="elE0">—</div><div class="k-sub" id="elSpont">—</div></div>
+          <div class="kpi"><div class="k-label">Nernst E<sub>cell</sub></div><div class="k-val" id="elE">—</div><div class="k-sub">at Q, T</div></div>
+          <div class="kpi"><div class="k-label">ΔG° = −nFE°</div><div class="k-val" id="elDG">—</div><div class="k-sub">kJ/mol</div></div>
+          <div class="kpi"><div class="k-label">Cu Deposited</div><div class="k-val" id="elMass">—</div><div class="k-sub">Faraday (M=63.55)</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="electroCanvas"></canvas></div>
+        <div class="legend"><span><i class="dot" style="background:var(--cyan)"></i>E<sub>cell</sub> vs log₁₀(Q)</span><span><i class="dot" style="background:var(--coral)"></i>Current Operating Point</span></div>
+      </div>
+    </section>
+
+    <!-- 12. SPECTROSCOPY & BEER-LAMBERT -->
+    <section class="panel" id="panel-spectro">
+      <div class="card">
+        <h2>Beer–Lambert & UV–Vis</h2>
+        <div class="control"><div class="control-top"><label>Molar Absorptivity ε (L/mol·cm)</label><span class="val" id="spEpsVal">1200</span></div><input type="range" id="spEps" min="50" max="5000" step="50" value="1200" /></div>
+        <div class="control"><div class="control-top"><label>Path Length b (cm)</label><span class="val" id="spBVal">1.0 cm</span></div><input type="range" id="spB" min="0.1" max="5.0" step="0.1" value="1.0" /></div>
+        <div class="control"><div class="control-top"><label>Sample Conc. c (mmol/L)</label><span class="val" id="spCVal">0.50 mM</span></div><input type="range" id="spC" min="0.01" max="2.0" step="0.01" value="0.50" /></div>
+        <div class="control"><div class="control-top"><label>Wavelength λ (nm)</label><span class="val" id="spLamVal">520 nm</span></div><input type="range" id="spLam" min="380" max="750" step="5" value="520" /></div>
+        <p class="hint">A = ε·b·c and %T = 10^(2−A). Linear Beer–Lambert regime is most reliable for A between 0.1 and 1.2.</p>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Absorbance A</div><div class="k-val" id="spAbs">—</div><div class="k-sub" id="spRegime">—</div></div>
+          <div class="kpi"><div class="k-label">Transmittance %T</div><div class="k-val" id="spTrans">—</div><div class="k-sub">I / I₀ × 100</div></div>
+          <div class="kpi"><div class="k-label">Photon Energy</div><div class="k-val" id="spEv">—</div><div class="k-sub" id="spColorName">—</div></div>
+        </div>
+        <div id="spBand" style="height:26px;border-radius:8px;border:1px solid var(--border);margin-bottom:12px"></div>
+        <div class="canvas-wrap"><canvas id="spectroCanvas"></canvas></div>
+        <div class="legend"><span><i class="dot" style="background:var(--emerald)"></i>Linear Calibration A vs c</span><span><i class="dot" style="background:var(--amber)"></i>Measured Sample</span></div>
+      </div>
+    </section>
+
+    <!-- 13. ORGANIC & GREEN CHEMISTRY -->
+    <section class="panel" id="panel-organic">
+      <div class="card">
+        <h2>DBE, Yield & Green Chemistry</h2>
+        <div class="control"><div class="control-top"><label>Carbons (C)</label><span class="val" id="orCVal">6</span></div><input type="range" id="orC" min="1" max="30" step="1" value="6" /></div>
+        <div class="control"><div class="control-top"><label>Hydrogens (H)</label><span class="val" id="orHVal">6</span></div><input type="range" id="orH" min="0" max="62" step="1" value="6" /></div>
+        <div class="control"><div class="control-top"><label>Nitrogens (N)</label><span class="val" id="orNVal">0</span></div><input type="range" id="orN" min="0" max="8" step="1" value="0" /></div>
+        <div class="control"><div class="control-top"><label>Halogens (F+Cl+Br+I)</label><span class="val" id="orXVal">0</span></div><input type="range" id="orX" min="0" max="8" step="1" value="0" /></div>
+        <div class="section-divider"></div>
+        <div class="control"><div class="control-top"><label>Actual Product (g)</label><span class="val" id="orActVal">8.0 g</span></div><input type="range" id="orAct" min="0" max="50" step="0.5" value="8" /></div>
+        <div class="control"><div class="control-top"><label>Theoretical Product (g)</label><span class="val" id="orTheoVal">10.0 g</span></div><input type="range" id="orTheo" min="1" max="50" step="0.5" value="10" /></div>
+        <div class="control"><div class="control-top"><label>Total Waste Mass (g)</label><span class="val" id="orWasteVal">12.0 g</span></div><input type="range" id="orWaste" min="0" max="100" step="1" value="12" /></div>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">DBE (Unsaturation)</div><div class="k-val" id="orDbe">—</div><div class="k-sub" id="orDbeNote">—</div></div>
+          <div class="kpi"><div class="k-label">Percent Yield</div><div class="k-val" id="orYield">—</div><div class="k-sub">actual / theoretical</div></div>
+          <div class="kpi"><div class="k-label">E-Factor (Waste)</div><div class="k-val" id="orEf">—</div><div class="k-sub" id="orGreen">—</div></div>
+        </div>
+        <h2>IR Functional-Group Quick Reference</h2>
+        <div id="irTable" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px">
+          <div class="kpi"><div class="k-label">O–H (alcohol)</div><div class="k-val" style="font-size:0.95rem;color:var(--cyan)">3200–3550 cm⁻¹</div><div class="k-sub">strong, broad</div></div>
+          <div class="kpi"><div class="k-label">C=O (carbonyl)</div><div class="k-val" style="font-size:0.95rem;color:var(--amber)">1680–1750 cm⁻¹</div><div class="k-sub">strong, sharp</div></div>
+          <div class="kpi"><div class="k-label">C≡N (nitrile)</div><div class="k-val" style="font-size:0.95rem;color:var(--emerald)">2210–2260 cm⁻¹</div><div class="k-sub">medium, sharp</div></div>
+          <div class="kpi"><div class="k-label">C=C (aromatic)</div><div class="k-val" style="font-size:0.95rem;color:var(--violet)">1450–1600 cm⁻¹</div><div class="k-sub">multiple bands</div></div>
+          <div class="kpi"><div class="k-label">N–H (amine)</div><div class="k-val" style="font-size:0.95rem;color:var(--coral)">3300–3500 cm⁻¹</div><div class="k-sub">1 or 2 sharp peaks</div></div>
+          <div class="kpi"><div class="k-label">sp³ C–H (alkane)</div><div class="k-val" style="font-size:0.95rem;color:var(--cyan)">2850–2980 cm⁻¹</div><div class="k-sub">below 3000 cm⁻¹</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. BUFFERS & Ksp SOLUBILITY -->
+    <section class="panel" id="panel-solubility">
+      <div class="card">
+        <h2>Buffer Capacity & Common-Ion K<sub>sp</sub></h2>
+        <div class="control"><div class="control-top"><label>Buffer pK<sub>a</sub></label><span class="val" id="bfPkaVal">4.75</span></div><input type="range" id="bfPka" min="2" max="11" step="0.05" value="4.75" /></div>
+        <div class="control"><div class="control-top"><label>Total Buffer Conc. C<sub>T</sub> (M)</label><span class="val" id="bfCVal">0.20 M</span></div><input type="range" id="bfC" min="0.02" max="1.0" step="0.02" value="0.20" /></div>
+        <div class="control"><div class="control-top"><label>Ratio [A⁻]/[HA]</label><span class="val" id="bfRatioVal">1.0</span></div><input type="range" id="bfRatio" min="0.1" max="10" step="0.1" value="1.0" /></div>
+        <div class="section-divider"></div>
+        <div class="control"><div class="control-top"><label>Sparingly Soluble Salt</label></div>
+          <select id="spSalt">
+            <option value="AgCl">AgCl (Ksp = 1.8×10⁻¹⁰)</option>
+            <option value="BaSO4">BaSO₄ (Ksp = 1.1×10⁻¹⁰)</option>
+            <option value="PbSO4">PbSO₄ (Ksp = 1.6×10⁻⁸)</option>
+            <option value="CaCO3">CaCO₃ (Ksp = 3.4×10⁻⁹)</option>
+          </select>
+        </div>
+        <div class="control"><div class="control-top"><label>Common-Ion [X] (mmol/L)</label><span class="val" id="spIonVal">0.0 mM</span></div><input type="range" id="spIon" min="0" max="20" step="0.5" value="0" /></div>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Buffer pH</div><div class="k-val" id="bfPh">—</div><div class="k-sub">Henderson–Hasselbalch</div></div>
+          <div class="kpi"><div class="k-label">Pure Solubility s₀</div><div class="k-val" id="spS0">—</div><div class="k-sub">mol/L</div></div>
+          <div class="kpi"><div class="k-label">With Common Ion</div><div class="k-val" id="spSc">—</div><div class="k-sub" id="spDrop">—</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="bufferCanvas"></canvas></div>
+        <div class="legend"><span><i class="dot" style="background:var(--cyan)"></i>Buffer Capacity β(pH)</span><span><i class="dot" style="background:var(--amber)"></i>Current Buffer pH</span></div>
+      </div>
+    </section>
+
+    <!-- 15. QUANTUM & BOHR SPECTRA -->
+    <section class="panel" id="panel-quantum">
+      <div class="card">
+        <h2>Bohr Hydrogen Transitions</h2>
+        <div class="control"><div class="control-top"><label>Initial Level n<sub>i</sub></label><span class="val" id="qNiVal">4</span></div><input type="range" id="qNi" min="2" max="8" step="1" value="4" /></div>
+        <div class="control"><div class="control-top"><label>Final Level n<sub>f</sub></label><span class="val" id="qNfVal">2</span></div><input type="range" id="qNf" min="1" max="7" step="1" value="2" /></div>
+        <p class="hint">Uses exact Rydberg formula 1/λ = R<sub>H</sub>(1/n<sub>f</sub>² − 1/n<sub>i</sub>²) with R<sub>H</sub> = 1.09737×10⁷ m⁻¹. Try n<sub>i</sub> = 3,4,5,6 → n<sub>f</sub> = 2 for visible Balmer lines!</p>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Series</div><div class="k-val" id="qSeries">—</div><div class="k-sub" id="qRegion">—</div></div>
+          <div class="kpi"><div class="k-label">Wavelength λ</div><div class="k-val" id="qLam">—</div><div class="k-sub">nanometers</div></div>
+          <div class="kpi"><div class="k-label">Energy ΔE</div><div class="k-val" id="qEv">—</div><div class="k-sub" id="qKj">—</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="quantumCanvas"></canvas></div>
+        <div class="legend"><span><i class="dot" style="background:var(--cyan)"></i>Hydrogen Balmer Emission Lines (380–750 nm)</span><span><i class="dot" style="background:#fff"></i>Selected Transition</span></div>
+      </div>
+    </section>
+
+    <!-- 16. MAXWELL-BOLTZMANN & LAB SAFETY -->
+    <section class="panel" id="panel-maxwell">
+      <div class="card">
+        <h2>Molecular Speed & GHS Risk</h2>
+        <div class="control"><div class="control-top"><label>Temperature T (K)</label><span class="val" id="mbTVal">300 K</span></div><input type="range" id="mbT" min="100" max="1000" step="10" value="300" /></div>
+        <div class="control"><div class="control-top"><label>Molar Mass M (g/mol)</label><span class="val" id="mbMVal">28 g/mol</span></div><input type="range" id="mbM" min="2" max="140" step="2" value="28" /></div>
+        <div class="section-divider"></div>
+        <div class="control"><div class="control-top"><label>Severity (1–5)</label><span class="val" id="sfSVal">4</span></div><input type="range" id="sfS" min="1" max="5" step="1" value="4" /></div>
+        <div class="control"><div class="control-top"><label>Likelihood (1–5)</label><span class="val" id="sfLVal">3</span></div><input type="range" id="sfL" min="1" max="5" step="1" value="3" /></div>
+        <div class="control"><div class="control-top"><label>Exposure (1–5)</label><span class="val" id="sfEVal">3</span></div><input type="range" id="sfE" min="1" max="5" step="1" value="3" /></div>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Most Probable v<sub>mp</sub></div><div class="k-val" id="mbVmp">—</div><div class="k-sub">m/s</div></div>
+          <div class="kpi"><div class="k-label">Mean Speed v<sub>avg</sub></div><div class="k-val" id="mbVavg">—</div><div class="k-sub">m/s</div></div>
+          <div class="kpi"><div class="k-label">RMS Speed v<sub>rms</sub></div><div class="k-val" id="mbVrms">—</div><div class="k-sub">m/s</div></div>
+          <div class="kpi"><div class="k-label">GHS Priority Score</div><div class="k-val" id="sfScore">—</div><div class="k-sub" id="sfLevel">—</div></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="maxwellCanvas"></canvas></div>
+        <div class="legend"><span><i class="dot" style="background:var(--cyan)"></i>Maxwell–Boltzmann f(v)</span><span><i class="dot" style="background:var(--amber)"></i>v<sub>rms</sub></span></div>
+      </div>
+    </section>
+
+    <!-- 17. INTERACTIVE PERIODIC TABLE (118 ELEMENTS) -->
+    <section class="panel" id="panel-ptable">
+      <div class="card" style="grid-column: 1 / -1;">
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <h2 style="margin:0">Interactive Periodic Table (118 Elements — CIAAW / NIST 2024)</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <select id="ptMode" style="width:170px">
+              <option value="category">Color: Category</option>
+              <option value="mass">Color: Atomic Mass</option>
+              <option value="phase">Color: Phase at T</option>
+            </select>
+            <div style="display:flex;align-items:center;gap:8px;min-width:210px">
+              <label style="font-size:0.78rem;color:var(--muted)">T:</label>
+              <input type="range" id="ptTemp" min="0" max="4000" step="25" value="298" style="width:120px" />
+              <span class="val" id="ptTempVal" style="font-size:0.8rem;color:var(--cyan);font-weight:700">298 K</span>
+            </div>
+          </div>
+        </div>
+        <div class="pt-grid" id="ptGrid"></div>
+        <div class="pt-detail" id="ptDetail" style="margin-top:12px">Click any element above to inspect atomic weight, category, electronegativity, phase, and melting/boiling points.</div>
+      </div>
+    </section>
+
+    <!-- 18. CHEMICAL EQUATION BALANCER -->
+    <section class="panel" id="panel-balancer">
+      <div class="card">
+        <h2>Equation Balancer</h2>
+        <div class="control">
+          <div class="control-top"><label>Unbalanced Equation</label></div>
+          <input type="text" id="balInput" value="Fe + O2 -> Fe2O3" placeholder="e.g. C3H8 + O2 -> CO2 + H2O" />
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+          <button class="chip-btn" onclick="setBal('H2 + O2 -> H2O')">Water</button>
+          <button class="chip-btn" onclick="setBal('Fe + O2 -> Fe2O3')">Iron Oxide</button>
+          <button class="chip-btn" onclick="setBal('C3H8 + O2 -> CO2 + H2O')">Propane</button>
+          <button class="chip-btn" onclick="setBal('KMnO4 + HCl -> KCl + MnCl2 + H2O + Cl2')">KMnO4</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn-primary" style="flex:1;" id="balRunBtn">⚖️ Balance Equation</button>
+          <button class="btn" style="flex:1;border-color:var(--accent);color:var(--accent);" id="balVerifyBtn">✅ Check &amp; Correct</button>
+        </div>
+        <div id="balError" class="error-msg"></div>
+        <p class="hint">Exact rational Gaussian elimination (nullspace) in pure JavaScript — 100% offline, instant, supports nested groups like Ca(OH)2.</p>
+      </div>
+      <div class="card">
+        <div class="kpi" style="margin-bottom:14px">
+          <div class="k-label">Balanced Equation</div>
+          <div class="k-val" id="balOut" style="font-size:1.4rem;color:var(--emerald)">4Fe + 3O2 = 2Fe2O3</div>
+          <div class="k-sub" id="balCheck">Atom conservation verified ✓</div>
+        </div>
+        <h2>Stoichiometric Atom & Mass Check</h2>
+        <div id="balTable"></div>
+      </div>
+    </section>
+
+    <!-- 20. INTERACTIVE VSEPR 3D MOLECULE VIEWER PRO -->
+    <section class="panel" id="panel-vsepr">
+      <div class="card">
+        <h2>3D VSEPR &amp; Molecular Studio (44 Compounds)</h2>
+        <div class="field">
+          <label>Search Compound (name, formula, geometry, AXE)</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="vseprSearch" placeholder="e.g. benzene, sf4, aspirin, caffeine…" style="flex:1;" />
+            <button class="btn btn-primary" id="vseprPubChemBtn" style="font-size:11px;padding:5px 10px;white-space:nowrap;">🌐 PubChem</button>
+          </div>
+          <div class="pubchem-card" id="vseprPubChemOut"></div>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="vseprCat">
+            <option value="all">All Categories (44)</option>
+            <option value="vsepr">VSEPR Classic Geometries</option>
+            <option value="ions">Acids, Bases &amp; Ions</option>
+            <option value="hydro">Hydrocarbons &amp; Aromatics</option>
+            <option value="func">Functional Groups &amp; Bio</option>
+            <option value="gas">Diatomics &amp; Gases</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Choose Molecule</label>
+          <select id="vseprSelect"></select>
+        </div>
+        <div class="field">
+          <label>Render Style</label>
+          <select id="vseprStyle">
+            <option value="ballstick">Ball &amp; Stick</option>
+            <option value="cpk">Space-Filling (CPK)</option>
+            <option value="wire">Wireframe</option>
+            <option value="esp">ESP Charge Map (δ⁺/δ⁻)</option>
+          </select>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;">
+          <button class="btn btn-primary" id="vseprSpinBtn" style="font-size:11px;padding:5px 10px;">⏯ Auto-Spin</button>
+          <button class="btn" id="vseprLpBtn" style="font-size:11px;padding:5px 10px;">💧 Lone Pairs: ON</button>
+          <button class="btn" id="vseprLblBtn" style="font-size:11px;padding:5px 10px;">🏷 Labels: ON</button>
+          <button class="btn" id="vseprDipoleBtn" style="font-size:11px;padding:5px 10px;">↗ Dipole: ON</button>
+          <button class="btn" id="vseprResetBtn" style="font-size:11px;padding:5px 10px;">↺ Reset</button>
+          <button class="btn" id="vseprPngBtn" style="font-size:11px;padding:5px 10px;">📸 PNG</button>
+          <button class="btn" id="vseprXyzBtn" style="font-size:11px;padding:5px 10px;" title="Export Cartesian 3D coordinates (.xyz)">📄 .XYZ</button>
+          <button class="btn" id="vseprMolBtn" style="font-size:11px;padding:5px 10px;" title="Export MDL Molfile V2000 (.mol)">🧪 .MOL</button>
+          <button class="btn" id="vseprGeoTblBtn" style="font-size:11px;padding:5px 10px;" title="Show exact 3D bond lengths & angles">📏 Angles</button>
+        </div>
+        <div class="field"><label>Zoom <span class="num" id="vseprZoomVal">1.0</span></label><input type="range" id="vseprZoom" min="0.5" max="2.2" step="0.05" value="1.0"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Geometry</div><div class="val" id="vseprGeom">—</div></div>
+          <div class="kpi"><div class="label">Bond Angle</div><div class="val" id="vseprAngle">—</div></div>
+          <div class="kpi"><div class="label">Hybridization</div><div class="val" id="vseprHyb">—</div></div>
+          <div class="kpi"><div class="label">Polarity</div><div class="val" id="vseprPolar">—</div></div>
+          <div class="kpi"><div class="label">AXE Notation</div><div class="val" id="vseprAxe">—</div></div>
+          <div class="kpi"><div class="label">Steric No.</div><div class="val" id="vseprSteric">—</div></div>
+          <div class="kpi"><div class="label">Molar Mass</div><div class="val" id="vseprMw">—</div></div>
+          <div class="kpi"><div class="label">Atoms / Bonds</div><div class="val" id="vseprCounts">—</div></div>
+        </div>
+        <p class="hint" id="vseprNote" style="margin-top:10px;">Drag to rotate 360° · Scroll to zoom · Toggle lone pairs &amp; CPK space-filling view.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <h2 style="margin:0" id="vseprCanvasTitle">Interactive 3D View</h2>
+          <span style="font-size:11px;color:var(--muted)" id="vseprFormulaBadge">—</span>
+        </div>
+        <canvas id="vseprCanvas" style="cursor:grab;height:440px;"></canvas>
+        <div id="vseprLegend" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:11px;"></div>
+        <div id="vseprDeepCard" style="margin-top:12px;padding:10px 12px;border-radius:6px;background:rgba(0,0,0,0.22);border:1px solid var(--border);font-size:12px;line-height:1.6;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;">
+            <div><span style="color:var(--muted);">Electron Domain:</span> <strong id="vseprDomain">—</strong></div>
+            <div><span style="color:var(--muted);">Point Group:</span> <strong id="vseprPg" style="color:var(--accent);font-family:ui-monospace,monospace;">—</strong></div>
+            <div><span style="color:var(--muted);">σ / π Bonds:</span> <strong id="vseprSigPi">—</strong></div>
+            <div><span style="color:var(--muted);">Max ΔEN:</span> <strong id="vseprDen">—</strong></div>
+            <div><span style="color:var(--muted);">Net Dipole:</span> <strong id="vseprMu">—</strong></div>
+            <div><span style="color:var(--muted);">Repulsion Order:</span> <strong>LP–LP &gt; LP–BP &gt; BP–BP</strong></div>
+          </div>
+          <div id="vseprDeepWhy" style="margin-top:6px;color:var(--muted);font-size:11.5px;"></div>
+        </div>
+        <div id="vseprGeoWrap" style="display:none;margin-top:10px;padding:10px;border-radius:6px;background:rgba(0,0,0,0.25);border:1px solid var(--border);font-size:11.5px;overflow-x:auto;"></div>
+        <div style="margin-top:14px;padding:12px;border-radius:10px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">
+          <h3 style="margin:0 0 8px 0;font-size:13.5px;color:var(--accent);">🧪 Build Your Own Custom Molecule (AXₙEₘ)</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;">
+            <div class="field" style="margin:0;">
+              <label style="font-size:11px;">Central Atom (A)</label>
+              <select id="cbCenter">
+                <option value="C">C (Carbon)</option>
+                <option value="N">N (Nitrogen)</option>
+                <option value="O">O (Oxygen)</option>
+                <option value="S">S (Sulfur)</option>
+                <option value="P">P (Phosphorus)</option>
+                <option value="B">B (Boron)</option>
+                <option value="Si">Si (Silicon)</option>
+                <option value="Be">Be (Beryllium)</option>
+                <option value="Cl">Cl (Chlorine)</option>
+                <option value="Br">Br (Bromine)</option>
+                <option value="I">I (Iodine)</option>
+                <option value="Xe">Xe (Xenon)</option>
+                <option value="Se">Se (Selenium)</option>
+                <option value="As">As (Arsenic)</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label style="font-size:11px;">Outer Atom (X)</label>
+              <select id="cbOuter">
+                <option value="F">F (Fluorine)</option>
+                <option value="H">H (Hydrogen)</option>
+                <option value="Cl">Cl (Chlorine)</option>
+                <option value="Br">Br (Bromine)</option>
+                <option value="I">I (Iodine)</option>
+                <option value="O">O (Oxygen)</option>
+                <option value="N">N (Nitrogen)</option>
+                <option value="S">S (Sulfur)</option>
+                <option value="C">C (Carbon)</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label style="font-size:11px;">Bond Pairs (n)</label>
+              <input type="number" id="cbN" min="1" max="7" value="4" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label style="font-size:11px;">Lone Pairs (m)</label>
+              <input type="number" id="cbM" min="0" max="3" value="1" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label style="font-size:11px;">Bond Order</label>
+              <select id="cbOrd">
+                <option value="1">Single (1)</option>
+                <option value="2">Double (2)</option>
+                <option value="3">Triple (3)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;">
+            <button class="btn btn-primary" id="cbBuildBtn" style="font-size:12px;padding:6px 14px;">🚀 Build &amp; Render in 3D</button>
+            <button class="btn" id="cbSaveBtn" style="font-size:12px;padding:6px 12px;">💾 Save to List</button>
+            <span id="cbStatus" style="font-size:11.5px;color:var(--muted);"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 21. McCABE-THIELE DISTILLATION COLUMN SIMULATOR -->
+    <section class="panel" id="panel-distill">
+      <div class="card">
+        <h2>Distillation Column Inputs</h2>
+        <div class="field"><label>Relative Volatility (α) <span class="num" id="distAlphaVal">2.5</span></label><input type="range" id="distAlpha" min="1.3" max="5.0" step="0.1" value="2.5"></div>
+        <div class="field"><label>Feed Mole Fraction (xF) <span class="num" id="distXfVal">0.45</span></label><input type="range" id="distXf" min="0.15" max="0.80" step="0.01" value="0.45"></div>
+        <div class="field"><label>Distillate Purity (xD) <span class="num" id="distXdVal">0.92</span></label><input type="range" id="distXd" min="0.65" max="0.99" step="0.01" value="0.92"></div>
+        <div class="field"><label>Bottoms Purity (xB) <span class="num" id="distXbVal">0.08</span></label><input type="range" id="distXb" min="0.01" max="0.35" step="0.01" value="0.08"></div>
+        <div class="field"><label>Reflux Ratio (R = L/D) <span class="num" id="distRVal">2.2</span></label><input type="range" id="distR" min="0.5" max="8.0" step="0.1" value="2.2"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Theoretical Stages</div><div class="val" id="distStages">—</div></div>
+          <div class="kpi"><div class="label">Feed Stage</div><div class="val" id="distFeedStage">—</div></div>
+          <div class="kpi"><div class="label">Min Reflux (Rmin)</div><div class="val" id="distRmin">—</div></div>
+          <div class="kpi"><div class="label">Status</div><div class="val" id="distStatus">—</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>McCabe–Thiele x–y Diagram</h2>
+        <canvas id="distCanvas" style="height:360px;"></canvas>
+        <p class="hint">Blue: VLE curve · Dashed: y = x · Green: Rectifying line · Orange: Stripping line · Red steps: theoretical trays (saturated liquid feed, q = 1).</p>
+      </div>
+    </section>
+
+    <!-- 22. REACTION COORDINATE & CATALYST ENERGY PROFILE -->
+    <section class="panel" id="panel-pathway">
+      <div class="card">
+        <h2>Reaction Energy Parameters</h2>
+        <div class="field"><label>Enthalpy Change ΔH (kJ/mol) <span class="num" id="pwDhVal">-60</span></label><input type="range" id="pwDh" min="-150" max="150" step="5" value="-60"></div>
+        <div class="field"><label>Uncatalyzed Ea (kJ/mol) <span class="num" id="pwEaVal">100</span></label><input type="range" id="pwEa" min="30" max="200" step="5" value="100"></div>
+        <div class="field"><label>Catalyst Ea Drop (kJ/mol) <span class="num" id="pwDropVal">35</span></label><input type="range" id="pwDrop" min="0" max="120" step="5" value="35"></div>
+        <div class="field"><label>Temperature T (K) <span class="num" id="pwTVal">300</span></label><input type="range" id="pwT" min="200" max="900" step="10" value="300"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Reaction Type</div><div class="val" id="pwType">—</div></div>
+          <div class="kpi"><div class="label">Catalyzed Ea</div><div class="val" id="pwEaCat">—</div></div>
+          <div class="kpi"><div class="label">Speedup Factor</div><div class="val" id="pwSpeedup">—</div></div>
+          <div class="kpi"><div class="label">Reverse Ea</div><div class="val" id="pwEaRev">—</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Energy Profile (Uncatalyzed vs Catalyzed)</h2>
+        <canvas id="pwCanvas" style="height:360px;"></canvas>
+        <p class="hint">Compares transition-state barrier height and computes Arrhenius rate enhancement k_cat / k_uncat = exp(ΔEa / RT).</p>
+      </div>
+    </section>
+
+    <!-- 23. HEAT EXCHANGER (LMTD) & PIPE FLOW (REYNOLDS / PRESSURE DROP) -->
+    <section class="panel" id="panel-hxflow">
+      <div class="card">
+        <h2>Shell &amp; Tube Heat Exchanger (LMTD)</h2>
+        <div class="field"><label>Hot Inlet T_h,in (°C) <span class="num" id="hxThinVal">120</span></label><input type="range" id="hxThin" min="50" max="300" step="1" value="120"></div>
+        <div class="field"><label>Hot Outlet T_h,out (°C) <span class="num" id="hxThoutVal">65</span></label><input type="range" id="hxThout" min="25" max="200" step="1" value="65"></div>
+        <div class="field"><label>Cold Inlet T_c,in (°C) <span class="num" id="hxTcinVal">25</span></label><input type="range" id="hxTcin" min="0" max="100" step="1" value="25"></div>
+        <div class="field"><label>Cold Outlet T_c,out (°C) <span class="num" id="hxTcoutVal">75</span></label><input type="range" id="hxTcout" min="15" max="200" step="1" value="75"></div>
+        <div class="field"><label>Heat Duty Q (kW) <span class="num" id="hxQVal">250</span></label><input type="range" id="hxQ" min="10" max="2000" step="10" value="250"></div>
+        <div class="field"><label>Overall U (W/m²·K) <span class="num" id="hxUVal">600</span></label><input type="range" id="hxU" min="50" max="3000" step="25" value="600"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">LMTD (Counter)</div><div class="val" id="hxLmtd">—</div></div>
+          <div class="kpi"><div class="label">Required Area A</div><div class="val" id="hxArea">—</div></div>
+          <div class="kpi"><div class="label">ΔT₁ / ΔT₂</div><div class="val" id="hxDts">—</div></div>
+          <div class="kpi"><div class="label">Mode Status</div><div class="val" id="hxMode">—</div></div>
+        </div>
+        <hr style="border-color:rgba(148,163,184,0.18);margin:16px 0">
+        <h2>Pipe Flow (Reynolds &amp; ΔP)</h2>
+        <div class="field"><label>Pipe Diameter D (m) <span class="num" id="pfDVal">0.05</span></label><input type="range" id="pfD" min="0.01" max="0.5" step="0.005" value="0.05"></div>
+        <div class="field"><label>Velocity v (m/s) <span class="num" id="pfVVal">2.0</span></label><input type="range" id="pfV" min="0.1" max="15" step="0.1" value="2.0"></div>
+        <div class="field">
+          <label>Fluid Preset (auto-sets ρ &amp; μ)</label>
+          <select id="pfFluid">
+            <option value="custom">Custom Fluid</option>
+            <option value="water25" selected>Water (25 °C)</option>
+            <option value="water80">Hot Water (80 °C)</option>
+            <option value="crude">Light Crude Oil (35 °API)</option>
+            <option value="diesel">Diesel Fuel (25 °C)</option>
+            <option value="gasoline">Gasoline (25 °C)</option>
+            <option value="glycol">Ethylene Glycol 50%</option>
+            <option value="air">Air (25 °C, 1 atm)</option>
+          </select>
+        </div>
+        <div class="field"><label>Density ρ (kg/m³) <span class="num" id="pfRhoVal">998</span></label><input type="range" id="pfRho" min="1" max="2000" step="1" value="998"></div>
+        <div class="field"><label>Viscosity μ (cP) <span class="num" id="pfMuVal">1.0</span></label><input type="range" id="pfMu" min="0.05" max="100" step="0.05" value="1.0"></div>
+        <div class="field"><label>Pipe Length L (m) <span class="num" id="pfLVal">50</span></label><input type="range" id="pfL" min="1" max="500" step="1" value="50"></div>
+      </div>
+      <div class="card">
+        <h2>Temperature Profile &amp; Hydraulic Results</h2>
+        <canvas id="hxCanvas" style="height:280px;"></canvas>
+        <div class="kpis" style="margin-top:12px;">
+          <div class="kpi"><div class="label">Reynolds (Re)</div><div class="val" id="pfRe">—</div></div>
+          <div class="kpi"><div class="label">Flow Regime</div><div class="val" id="pfRegime">—</div></div>
+          <div class="kpi"><div class="label">Friction Factor f</div><div class="val" id="pfF">—</div></div>
+          <div class="kpi"><div class="label">Pressure Drop ΔP</div><div class="val" id="pfDp">—</div></div>
+        </div>
+        <p class="hint" style="margin-top:10px;">Counter-current heat exchanger profile (red = hot fluid, blue = cold fluid) + Darcy–Weisbach pipe friction (commercial steel ε = 0.045 mm).</p>
+      </div>
+    </section>
+
+    <!-- 24. IR & 1H-NMR SPECTRAL ANALYZER -->
+    <section class="panel" id="panel-irnmr">
+      <div class="card">
+        <h2>FT-IR &amp; ¹H-NMR Spectral Pro</h2>
+        <div class="field">
+          <label>Spectrum Type</label>
+          <select id="specMode">
+            <option value="ir">FT-IR Peaks (cm⁻¹)</option>
+            <option value="nmr">¹H-NMR Chemical Shifts (ppm)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Spectrum A Peaks (comma-separated)</label>
+          <input type="text" id="specPeaks" value="3350, 2950, 1715, 1600, 1220" placeholder="e.g. 3350, 1715, 1600" />
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin:8px 0 6px;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--muted);">
+            <input type="checkbox" id="specOverlayToggle" style="width:auto;" /> Overlay Spectrum B (Compare)
+          </label>
+        </div>
+        <div id="specOverlayBox" style="display:none;margin-bottom:8px;">
+          <input type="text" id="specPeaksB" value="2950, 1715, 1450, 1180" placeholder="Spectrum B peaks..." />
+        </div>
+        <div class="field" style="margin-top:6px;">
+          <label>Import Real XY/CSV Spectrum (optional)</label>
+          <input type="file" id="specCsvFile" accept=".csv,.txt,.xy,.tsv" style="font-size:11.5px;" />
+          <div id="specCsvInfo" class="hint" style="margin-top:3px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;">
+          <button class="btn" id="specPresetAlcohol" style="font-size:11px;padding:4px 8px;">Alcohol (IR)</button>
+          <button class="btn" id="specPresetKetone" style="font-size:11px;padding:4px 8px;">Ketone (IR)</button>
+          <button class="btn" id="specPresetAcid" style="font-size:11px;padding:4px 8px;">Carboxylic Acid (IR)</button>
+          <button class="btn" id="specPresetNmr" style="font-size:11px;padding:4px 8px;">Aromatic + Aldehyde (NMR)</button>
+          <button class="btn" id="specClearCsv" style="font-size:11px;padding:4px 8px;display:none;">Clear XY</button>
+        </div>
+        <button class="btn btn-primary" id="specRunBtn" style="width:100%;">Analyze Spectrum</button>
+        <div id="specMatches" style="margin-top:10px;font-size:12.5px;line-height:1.5;"></div>
+      </div>
+      <div class="card">
+        <h2>Synthetic &amp; Overlay Spectrum</h2>
+        <canvas id="irNmrCanvas" style="height:340px;"></canvas>
+        <p class="hint">Plots Lorentzian transmittance peaks (IR: 4000 → 500 cm⁻¹) or chemical shift signals (¹H-NMR: 12 → 0 ppm), optional Overlay B (dashed), and imported XY instrument traces.</p>
+        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:12.5px;">NMR Integration &amp; Multiplicity Table</strong>
+            <button class="btn" id="specAutoIntBtn" style="font-size:11px;padding:3px 8px;">Auto-Fill Ratios</button>
+          </div>
+          <textarea id="specIntInput" rows="3" style="width:100%;font-family:ui-monospace,monospace;font-size:11.5px;background:var(--bg-soft,rgba(0,0,0,0.18));color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px;" placeholder="shift:mult:J(Hz):area  (e.g. 9.85:s:0:1, 7.80:d:8.0:2, 7.45:d:8.0:2, 2.42:s:0:3)">9.85:s:0:1.0, 7.80:d:8.0:2.05, 7.45:d:8.0:1.98, 2.42:s:0:3.02</textarea>
+          <div id="specIntTable" style="margin-top:8px;overflow-x:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 25. CHEMISTRY PRO CHALLENGE (GAMIFIED QUIZ) -->
+    <section class="panel" id="panel-quiz">
+      <div class="card" style="grid-column: 1 / -1;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <h2 style="margin:0">Chemistry Pro Challenge</h2>
+          <div style="display:flex;gap:12px;align-items:center;font-size:13px;">
+            <span>Score: <strong id="qzScore" style="color:var(--accent)">0</strong></span>
+            <span>Streak: <strong id="qzStreak" style="color:#22c55e">0🔥</strong></span>
+            <span>Best: <strong id="qzBest" style="color:#f59e0b">0</strong></span>
+          </div>
+        </div>
+        <div id="qzQuestion" style="font-size:17px;font-weight:600;margin-bottom:14px;padding:14px;border-radius:10px;background:rgba(15,23,42,0.75);border:1px solid var(--border);">Click "New Question" to start!</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <input type="number" step="any" id="qzAnswer" placeholder="Enter your numeric answer…" style="max-width:240px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:#e2e8f0;font-size:14px;" />
+          <button class="btn btn-primary" id="qzCheckBtn">Check Answer</button>
+          <button class="btn" id="qzNextBtn">New Question</button>
+        </div>
+        <div id="qzFeedback" style="margin-top:12px;font-size:13px;line-height:1.6;"></div>
+      </div>
+    </section>
+
+    <!-- 26. BIOCHEMISTRY & ENZYME KINETICS (MICHAELIS-MENTEN) -->
+    <section class="panel" id="panel-biochem">
+      <div class="card">
+        <h2>Michaelis–Menten Enzyme Kinetics</h2>
+        <div class="field"><label>Vmax (μM/s) <span class="num" id="enVmaxVal">100</span></label><input type="range" id="enVmax" min="10" max="500" step="5" value="100"></div>
+        <div class="field"><label>Km (mM) <span class="num" id="enKmVal">5</span></label><input type="range" id="enKm" min="0.2" max="50" step="0.2" value="5"></div>
+        <div class="field"><label>Substrate [S] (mM) <span class="num" id="enSVal">10</span></label><input type="range" id="enS" min="0.2" max="60" step="0.2" value="10"></div>
+        <div class="field">
+          <label>Inhibitor Mode</label>
+          <select id="enInhType">
+            <option value="none">No Inhibitor</option>
+            <option value="comp">Competitive (↑ Km, same Vmax)</option>
+            <option value="noncomp">Non-Competitive (↓ Vmax, same Km)</option>
+            <option value="uncomp">Uncompetitive (↓ both Vmax &amp; Km)</option>
+          </select>
+        </div>
+        <div class="field"><label>Inhibitor [I] / Ki Ratio <span class="num" id="enRatioVal">1.5</span></label><input type="range" id="enRatio" min="0" max="10" step="0.1" value="1.5"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Velocity v</div><div class="val" id="enV">—</div></div>
+          <div class="kpi"><div class="label">Vmax,app</div><div class="val" id="enVapp">—</div></div>
+          <div class="kpi"><div class="label">Km,app</div><div class="val" id="enKapp">—</div></div>
+          <div class="kpi"><div class="label">% Inhibition</div><div class="val" id="enPctInh">—</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>v vs [S] Kinetic Curve (Uninhibited vs Inhibited)</h2>
+        <canvas id="enCanvas" style="height:360px;"></canvas>
+        <p class="hint">Blue: Uninhibited enzyme · Orange dashed: Inhibited curve · Glowing dot: live operating point [S].</p>
+      </div>
+    </section>
+
+    <!-- 27. INTERACTIVE P-T PHASE DIAGRAM -->
+    <section class="panel" id="panel-phasediag">
+      <div class="card">
+        <h2>P–T Phase Diagram Controls</h2>
+        <div class="field">
+          <label>Substance</label>
+          <select id="pdSub">
+            <option value="H2O">H₂O — Water (Anomalous slope!)</option>
+            <option value="CO2">CO₂ — Carbon Dioxide (Sublimes at 1 atm)</option>
+            <option value="CH4">CH₄ — Methane</option>
+            <option value="NH3">NH₃ — Ammonia</option>
+            <option value="N2">N₂ — Nitrogen</option>
+          </select>
+        </div>
+        <div class="field"><label>Temperature T (K) <span class="num" id="pdTVal">300</span></label><input type="range" id="pdT" min="50" max="750" step="2" value="300"></div>
+        <div class="field"><label>Pressure P (atm) <span class="num" id="pdPVal">1.0</span></label><input type="range" id="pdP" min="0.01" max="250" step="0.1" value="1.0"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Current Phase</div><div class="val" id="pdPhase">—</div></div>
+          <div class="kpi"><div class="label">Triple Point</div><div class="val" id="pdTrip">—</div></div>
+          <div class="kpi"><div class="label">Critical Point</div><div class="val" id="pdCrit">—</div></div>
+          <div class="kpi"><div class="label">Boiling T @ P</div><div class="val" id="pdBoil">—</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Log(P) vs T Phase Diagram</h2>
+        <canvas id="pdCanvas" style="height:360px;"></canvas>
+        <p class="hint">Cyan line: Vaporization · Purple: Fusion · Amber: Sublimation · Red dot: your live (T, P) state.</p>
+      </div>
+    </section>
+
+    <!-- 28. POLYMER SCIENCE & SOLID-STATE CRYSTAL LATTICE -->
+    <section class="panel" id="panel-materials">
+      <div class="card">
+        <h2>Polymer Molecular Weight &amp; PDI</h2>
+        <div class="field"><label>Monomer Mass M₀ (g/mol) <span class="num" id="polyM0Val">28.05</span></label><input type="range" id="polyM0" min="14" max="200" step="0.5" value="28.05"></div>
+        <div class="field"><label>Degree of Polymerization (DP) <span class="num" id="polyDpVal">1500</span></label><input type="range" id="polyDp" min="50" max="10000" step="50" value="1500"></div>
+        <div class="field"><label>Polydispersity Index (PDI) <span class="num" id="polyPdiVal">2.1</span></label><input type="range" id="polyPdi" min="1.0" max="8.0" step="0.1" value="2.1"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Mn (Number Avg)</div><div class="val" id="polyMn">—</div></div>
+          <div class="kpi"><div class="label">Mw (Weight Avg)</div><div class="val" id="polyMw">—</div></div>
+          <div class="kpi"><div class="label">Chain Class</div><div class="val" id="polyClass">—</div></div>
+          <div class="kpi"><div class="label">Distribution</div><div class="val" id="polyDist">—</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Crystal Lattice &amp; Bragg's Law XRD</h2>
+        <div class="field">
+          <label>Unit Cell Structure</label>
+          <select id="crType">
+            <option value="FCC">FCC — Face-Centered Cubic (Z=4, APF=0.74)</option>
+            <option value="BCC">BCC — Body-Centered Cubic (Z=2, APF=0.68)</option>
+            <option value="SC">SC — Simple Cubic (Z=1, APF=0.52)</option>
+          </select>
+        </div>
+        <div class="field"><label>Atomic Radius r (pm) <span class="num" id="crRVal">128</span></label><input type="range" id="crR" min="50" max="260" step="1" value="128"></div>
+        <div class="field"><label>Molar Mass M (g/mol) <span class="num" id="crMVal">63.55</span></label><input type="range" id="crM" min="10" max="240" step="0.5" value="63.55"></div>
+        <div class="field"><label>XRD Wavelength λ (pm) <span class="num" id="crLamVal">154</span></label><input type="range" id="crLam" min="50" max="300" step="1" value="154"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Edge Length a</div><div class="val" id="crA">—</div></div>
+          <div class="kpi"><div class="label">Packing APF</div><div class="val" id="crApf">—</div></div>
+          <div class="kpi"><div class="label">Density ρ</div><div class="val" id="crRho">—</div></div>
+          <div class="kpi"><div class="label">Bragg 2θ (1st)</div><div class="val" id="crTwoTheta">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 29. BENCH PREP RECIPE & CHEMICAL INCOMPATIBILITY SHIELD -->
+    <section class="panel" id="panel-bench">
+      <div class="card">
+        <h2>Exact Solution &amp; Acid Prep Recipe</h2>
+        <div class="field">
+          <label>Stock Reagent</label>
+          <select id="bpReagent">
+            <option value="HCl">HCl — 37% w/w (ρ=1.18, MW=36.46)</option>
+            <option value="H2SO4">H₂SO₄ — 98% w/w (ρ=1.84, MW=98.08)</option>
+            <option value="HNO3">HNO₃ — 68% w/w (ρ=1.41, MW=63.01)</option>
+            <option value="H3PO4">H₃PO₄ — 85% w/w (ρ=1.685, MW=98.00)</option>
+            <option value="CH3COOH">Acetic Acid — 99.7% (ρ=1.05, MW=60.05)</option>
+            <option value="NH4OH">Ammonia (NH₃ aq) — 28% (ρ=0.90, MW=17.03)</option>
+            <option value="EtOH">Ethanol — 96% v/v (ρ=0.789, MW=46.07)</option>
+            <option value="NaOH">NaOH — Solid Pellets (MW=40.00)</option>
+            <option value="KOH">KOH — Solid Pellets (MW=56.11)</option>
+            <option value="NaCl">NaCl — Solid Salt (MW=58.44)</option>
+            <option value="KMnO4">KMnO₄ — Solid Crystals (MW=158.03)</option>
+            <option value="CuSO4">CuSO₄·5H₂O — Solid (MW=249.68)</option>
+            <option value="Custom">⚙️ Custom Reagent (enter %, ρ, MW)</option>
+          </select>
+        </div>
+        <div id="bpCustomBox" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;padding:8px;border-radius:6px;background:rgba(0,0,0,0.2);border:1px solid var(--border);">
+          <div><label style="font-size:10.5px;">% w/w</label><input type="number" id="bpCustPct" value="50" step="0.5" min="0.1" max="100" /></div>
+          <div><label style="font-size:10.5px;">Density (g/mL)</label><input type="number" id="bpCustRho" value="1.20" step="0.01" min="0.1" max="20" /></div>
+          <div><label style="font-size:10.5px;">MW (g/mol)</label><input type="number" id="bpCustMw" value="60.0" step="0.1" min="1" max="1000" /></div>
+        </div>
+        <div class="field"><label>Target Molarity (M) <span class="num" id="bpMVal">1.0</span></label><input type="range" id="bpM" min="0.01" max="10" step="0.05" value="1.0"></div>
+        <div class="field"><label>Target Volume (mL) <span class="num" id="bpVVal">500</span></label><input type="range" id="bpV" min="10" max="5000" step="10" value="500"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Stock Conc.</div><div class="val" id="bpStockM">—</div></div>
+          <div class="kpi"><div class="label">Take Reagent</div><div class="val" id="bpTake">—</div></div>
+          <div class="kpi"><div class="label">Add Water</div><div class="val" id="bpWater">—</div></div>
+          <div class="kpi"><div class="label">Safety Rule</div><div class="val" id="bpRule">—</div></div>
+        </div>
+        <div id="bpSteps" style="margin-top:12px;padding:10px 12px;border-radius:6px;background:#141411;border:1px solid var(--border);font-size:12.5px;line-height:1.6;"></div>
+        <button class="btn btn-primary" id="bpSaveBtn" style="width:100%;margin-top:10px;">📌 Save Bench Sheet to Lab Notebook</button>
+      </div>
+      <div class="card">
+        <h2>Chemical Mixing &amp; Storage Incompatibility Shield</h2>
+        <div class="field">
+          <label>Chemical / Hazard Class A</label>
+          <select id="incA">
+            <option value="acid">Strong Acid (HCl, H₂SO₄, HNO₃)</option>
+            <option value="base">Strong Base (NaOH, KOH, NH₃)</option>
+            <option value="oxidizer">Strong Oxidizer (KMnO₄, HNO₃, H₂O₂)</option>
+            <option value="organic">Flammable Organic (Acetone, Ethanol, Toluene)</option>
+            <option value="bleach">Bleach / Hypochlorite (NaClO)</option>
+            <option value="ammonia">Ammonia / Ammonium Salts</option>
+            <option value="cyanide">Cyanide Salts (NaCN, KCN)</option>
+            <option value="alkalimetal">Alkali Metal (Na, K, Li)</option>
+            <option value="water">Water / Aqueous Solution</option>
+            <option value="peroxide">Hydrogen Peroxide (H₂O₂ conc.)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Chemical / Hazard Class B</label>
+          <select id="incB">
+            <option value="bleach">Bleach / Hypochlorite (NaClO)</option>
+            <option value="acid">Strong Acid (HCl, H₂SO₄, HNO₃)</option>
+            <option value="base">Strong Base (NaOH, KOH, NH₃)</option>
+            <option value="oxidizer">Strong Oxidizer (KMnO₄, HNO₃, H₂O₂)</option>
+            <option value="organic">Flammable Organic (Acetone, Ethanol, Toluene)</option>
+            <option value="ammonia">Ammonia / Ammonium Salts</option>
+            <option value="cyanide">Cyanide Salts (NaCN, KCN)</option>
+            <option value="alkalimetal">Alkali Metal (Na, K, Li)</option>
+            <option value="water">Water / Aqueous Solution</option>
+            <option value="peroxide">Hydrogen Peroxide (H₂O₂ conc.)</option>
+          </select>
+        </div>
+        <div id="incVerdict" style="margin-top:12px;padding:14px;border-radius:6px;border:1px solid var(--border);background:#141411;line-height:1.6;"></div>
+        <p class="hint" style="margin-top:10px;">Always consult the official SDS for your specific reagent concentration and local lab safety officer before mixing or storing chemicals.</p>
+      </div>
+    </section>
+
+    <!-- 30. CURVE FITTING & CSV LAB (ORIGINLAB-STYLE) -->
+    <section class="panel" id="panel-curvefit">
+      <div class="card">
+        <h2>Curve Fitting &amp; CSV Lab</h2>
+        <div class="field">
+          <label>Regression Model</label>
+          <select id="cfModel">
+            <option value="linear">Linear (y = a·x + b)</option>
+            <option value="poly2">Polynomial deg 2 (a·x² + b·x + c)</option>
+            <option value="poly3">Polynomial deg 3 (a·x³ + b·x² + c·x + d)</option>
+            <option value="exp">Exponential (y = a·e^(b·x))</option>
+            <option value="power">Power Law (y = a·x^b)</option>
+            <option value="arrhenius">Arrhenius (x=T[K], y=k → Ea &amp; A)</option>
+            <option value="mm">Michaelis–Menten (x=[S], y=v → Vmax &amp; Km)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Import CSV / TSV File</label>
+          <input type="file" id="cfCsvFile" accept=".csv,.tsv,.txt" style="font-size:11.5px;" />
+        </div>
+        <div class="field">
+          <label>Paste Data (x, y [, error] per line)</label>
+          <textarea id="cfDataInput" rows="7" style="width:100%;font-family:ui-monospace,monospace;font-size:12px;background:var(--bg-soft,rgba(0,0,0,0.18));color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;">0.0, 0.002, 0.01
+0.1, 0.142, 0.012
+0.2, 0.279, 0.014
+0.4, 0.562, 0.018
+0.6, 0.831, 0.020
+0.8, 1.115, 0.022
+1.0, 1.390, 0.025</textarea>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+          <button class="btn" id="cfPresetBeer" style="font-size:11px;padding:4px 8px;">Beer–Lambert</button>
+          <button class="btn" id="cfPresetArr" style="font-size:11px;padding:4px 8px;">Arrhenius</button>
+          <button class="btn" id="cfPresetMM" style="font-size:11px;padding:4px 8px;">Enzyme MM</button>
+          <button class="btn" id="cfPresetPoly" style="font-size:11px;padding:4px 8px;">Nonlinear Curve</button>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;font-size:12px;color:var(--muted);">
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cfShowRes" style="width:auto;" /> Show Residuals</label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cfShowErr" checked style="width:auto;" /> Error Bars</label>
+        </div>
+        <div class="field" style="display:flex;gap:8px;align-items:end;margin-top:8px;">
+          <div style="flex:1;">
+            <label>Predict y at x =</label>
+            <input type="number" id="cfPredX" value="0.5" step="any" />
+          </div>
+          <div id="cfPredOut" style="flex:1.2;padding:7px 10px;border-radius:8px;border:1px solid var(--border);font-family:ui-monospace,monospace;font-size:12.5px;min-height:34px;">—</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-primary" id="cfRunBtn" style="flex:1;">Fit Curve</button>
+          <button class="btn" id="cfExportCsv">Export CSV</button>
+        </div>
+        <div id="cfSummary" style="margin-top:12px;font-size:12.5px;line-height:1.55;"></div>
+      </div>
+      <div class="card">
+        <h2>Regression Plot &amp; Diagnostics</h2>
+        <div class="kpis" id="cfKpis" style="margin-bottom:10px;">
+          <div class="kpi"><div class="label">R²</div><div class="val" id="cfR2">—</div></div>
+          <div class="kpi"><div class="label">Adj. R²</div><div class="val" id="cfAdjR2">—</div></div>
+          <div class="kpi"><div class="label">RMSE</div><div class="val" id="cfRmse">—</div></div>
+          <div class="kpi"><div class="label">Points</div><div class="val" id="cfN">—</div></div>
+        </div>
+        <canvas id="curveFitCanvas" style="height:370px;"></canvas>
+        <p class="hint">OriginLab-style regression with live R², Adjusted R², RMSE, optional residual diagnostics, error bars, and inverse Arrhenius / Michaelis–Menten parameter extraction.</p>
+      </div>
+    </section>
+
+    <!-- 31. 2D STRUCTURE DRAW & SMILES PRO (CHEMDRAW-STYLE) -->
+    <section class="panel" id="panel-chemdraw">
+      <div class="card">
+        <h2>2D Structure &amp; SMILES Pro</h2>
+        <div class="field">
+          <label>Drawing Tool</label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;" id="cdTools">
+            <button class="btn btn-primary" data-cdtool="bond1" style="font-size:11.5px;padding:5px 9px;">— Single</button>
+            <button class="btn" data-cdtool="bond2" style="font-size:11.5px;padding:5px 9px;">= Double</button>
+            <button class="btn" data-cdtool="bond3" style="font-size:11.5px;padding:5px 9px;">≡ Triple</button>
+            <button class="btn" data-cdtool="move" style="font-size:11.5px;padding:5px 9px;">✥ Move</button>
+            <button class="btn" data-cdtool="erase" style="font-size:11.5px;padding:5px 9px;">⌫ Erase</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Atom Element</label>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;" id="cdAtoms">
+            <button class="btn btn-primary" data-cdatom="C" style="font-size:11.5px;padding:4px 9px;">C</button>
+            <button class="btn" data-cdatom="N" style="font-size:11.5px;padding:4px 9px;">N</button>
+            <button class="btn" data-cdatom="O" style="font-size:11.5px;padding:4px 9px;">O</button>
+            <button class="btn" data-cdatom="S" style="font-size:11.5px;padding:4px 9px;">S</button>
+            <button class="btn" data-cdatom="F" style="font-size:11.5px;padding:4px 9px;">F</button>
+            <button class="btn" data-cdatom="Cl" style="font-size:11.5px;padding:4px 9px;">Cl</button>
+            <button class="btn" data-cdatom="Br" style="font-size:11.5px;padding:4px 9px;">Br</button>
+            <button class="btn" data-cdatom="P" style="font-size:11.5px;padding:4px 9px;">P</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Templates &amp; Presets</label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn" id="cdTplBenzene" style="font-size:11px;padding:4px 8px;">Benzene</button>
+            <button class="btn" id="cdTplCyclohex" style="font-size:11px;padding:4px 8px;">Cyclohexane</button>
+            <button class="btn" id="cdTplCyclopent" style="font-size:11px;padding:4px 8px;">Cyclopentane</button>
+            <button class="btn" id="cdTplAspirin" style="font-size:11px;padding:4px 8px;">Aspirin</button>
+            <button class="btn" id="cdTplEthanol" style="font-size:11px;padding:4px 8px;">Ethanol</button>
+            <button class="btn" id="cdTplAcetone" style="font-size:11px;padding:4px 8px;">Acetone</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Load Linear / Ring SMILES</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="cdSmilesIn" value="CC(=O)O" placeholder="e.g. CCO, c1ccccc1, CC(=O)O" style="font-family:ui-monospace,monospace;" />
+            <button class="btn btn-primary" id="cdParseSmiles" style="white-space:nowrap;">Parse</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">
+          <button class="btn" id="cdUndoBtn">↩ Undo</button>
+          <button class="btn" id="cdClearBtn">Clear</button>
+          <button class="btn" id="cdExportSvg">Export SVG</button>
+          <button class="btn" id="cdExportMol">Export .MOL</button>
+        </div>
+        <div id="cdProps" style="margin-top:8px;font-size:12.5px;line-height:1.55;"></div>
+      </div>
+      <div class="card">
+        <h2>Interactive 2D Skeletal Editor</h2>
+        <div class="kpis" style="margin-bottom:10px;">
+          <div class="kpi"><div class="label">Formula</div><div class="val" id="cdFormula">—</div></div>
+          <div class="kpi"><div class="label">MW (g/mol)</div><div class="val" id="cdMw">—</div></div>
+          <div class="kpi"><div class="label">Est. LogP</div><div class="val" id="cdLogP">—</div></div>
+          <div class="kpi"><div class="label">TPSA (Å²)</div><div class="val" id="cdTpsa">—</div></div>
+        </div>
+        <canvas id="chemDrawCanvas" style="height:400px;cursor:crosshair;"></canvas>
+        <p class="hint">Click on empty space to drop an atom, click-and-drag between atoms to draw bonds, or click an existing bond to toggle order. Descriptors update live with Lipinski Rule-of-5 screening.</p>
+      </div>
+    </section>
+
+    <!-- 32. ASPEN SCENARIO OPTIMIZER -->
+    <section class="panel" id="panel-optimizer">
+      <div class="card" style="grid-column: 1 / -1;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <h2 style="margin:0;">Aspen-Style Scenario Comparison &amp; Auto-Optimizer</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="optObjective" style="width:auto;font-size:12px;">
+              <option value="profit">Maximize Net Profit ($/h)</option>
+              <option value="sty">Maximize Space-Time Yield</option>
+              <option value="energy">Minimize Energy Cost ($/kg)</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);">Max T (°C):
+              <input type="number" id="optTmax" value="140" style="width:68px;padding:4px 6px;" />
+            </label>
+            <button class="btn btn-primary" id="optRunBtn">⚡ Auto-Optimize → C</button>
+            <button class="btn" id="optExportHtml">📄 Export Report HTML</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;" id="optMatrix">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border);text-align:left;">
+                <th style="padding:7px 8px;">Parameter / KPI</th>
+                <th style="padding:7px 8px;">Scenario A (Baseline)</th>
+                <th style="padding:7px 8px;">Scenario B (Alternative)</th>
+                <th style="padding:7px 8px;">Scenario C (Optimized)</th>
+              </tr>
+            </thead>
+            <tbody id="optMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2>Profit &amp; Trade-Off Envelope (CSTR vs PFR)</h2>
+        <canvas id="optimizerCanvas" style="height:310px;"></canvas>
+        <p class="hint">Compares Net Profit ($/h) across conversion X for CSTR and PFR at Scenario C temperature, plotting A, B, and C markers along with the safety-constrained global optimum.</p>
+      </div>
+    </section>
+
+    <!-- 19. BROWSER LAB NOTEBOOK (localStorage + PRINT PDF) -->
+    <section class="panel" id="panel-notebook">
+      <div class="card" style="grid-column: 1 / -1;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+          <h2 style="margin:0">Saved Lab Notebook (Browser localStorage)</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+            <button class="btn" id="nbExportJsonBtn">Export JSON</button>
+            <button class="btn" id="nbClearBtn">Clear All</button>
+          </div>
+        </div>
+        <div id="nbList"></div>
+      </div>
+    </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/labs/math-core.js"></script>
+  <script src="js/db-loader.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

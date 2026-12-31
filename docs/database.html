@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Amr — Offline Chemical Database</title>
+  <style>
+    :root { --bg:#121210; --card:#1b1b18; --text:#f0eee9; --muted:#a8a49c; --accent:#6c8eb5; --border:#2e2d28; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f5f2eb; --card:#ffffff; --text:#1c1b18; --muted:#5c5850; --accent:#3c5f87; --border:#ded9ce; }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    header{max-width:1080px;margin:0 auto;padding:22px 20px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+    main{max-width:1080px;margin:0 auto;padding:20px 20px 56px}
+    a.btn, button.tab{border:1px solid var(--border);background:var(--card);color:var(--text);padding:7px 13px;border-radius:8px;text-decoration:none;font-size:12.5px;font-weight:600;cursor:pointer}
+    a.btn.primary, button.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    input.search{width:100%;max-width:360px;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:14px 0}
+    .table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th,td{padding:9px 11px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+    th{color:var(--accent);font-size:11.5px;text-transform:uppercase;letter-spacing:0.04em}
+    .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;background:rgba(108,142,181,0.18);margin-right:4px}
+    .danger{background:rgba(239,68,68,0.22);color:#f87171}
+    .caution{background:rgba(245,158,11,0.22);color:#fbbf24}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="margin:0;font-size:21px;">Offline Chemical &amp; Process Database</h1>
+      <div style="font-size:12.5px;color:var(--muted);">Searchable data served directly from <code>data/*.json</code></div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a class="btn" href="./guide.html">📖 Docs</a>
+      <a class="btn primary" href="../index.html">← Back to Studio</a>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="tab active" data-ds="compounds">Compounds</button>
+        <button class="tab" data-ds="fluids">Engineering Fluids</button>
+        <button class="tab" data-ds="spectra">IR / ¹H-NMR Bands</button>
+        <button class="tab" data-ds="compat">Safety Matrix</button>
+      </div>
+      <input class="search" id="dbSearch" placeholder="Search name, formula, CAS, group..." />
+    </div>
+    <div id="dbCount" style="font-size:12px;color:var(--muted);margin-bottom:8px;">Loading offline JSON…</div>
+    <div class="table-wrap"><table id="dbTable"></table></div>
+  </main>
+  <script>
+    const DB = {};
+    let mode = 'compounds';
+    async function init() {
+      const files = {
+        compounds: '../data/compounds.json',
+        fluids: '../data/fluids.json',
+        spectra: '../data/spectra_ref.json',
+        compat: '../data/compatibility.json'
+      };
+      for (const [k, url] of Object.entries(files)) {
+        const res = await fetch(url);
+        DB[k] = await res.json();
+      }
+      render();
+    }
+    function render() {
+      const q = (document.getElementById('dbSearch').value || '').toLowerCase().trim();
+      const tbl = document.getElementById('dbTable');
+      const cnt = document.getElementById('dbCount');
+      let rows = [], head = [];
+      if (mode === 'compounds') {
+        head = ['Name', 'Formula', 'CAS', 'MW', 'BP (°C)', 'Density', 'pKa', 'Category', 'Hazards'];
+        rows = DB.compounds.filter(c => JSON.stringify(c).toLowerCase().includes(q)).map(c =>
+          `<tr><td><strong>${c.name}</strong></td><td><code>${c.formula}</code></td><td>${c.cas}</td><td>${c.mw}</td><td>${c.bp_c ?? '—'}</td><td>${c.density ?? '—'}</td><td>${c.pka ?? '—'}</td><td><span class="badge">${c.category}</span></td><td>${(c.hazards||[]).map(h=>`<span class="badge caution">${h}</span>`).join('') || '—'}</td></tr>`
+        );
+      } else if (mode === 'fluids') {
+        head = ['Fluid', 'ρ (kg/m³)', 'μ (Pa·s)', 'Cp (J/kg·K)', 'k (W/m·K)', 'Pr', 'BP (°C)'];
+        rows = DB.fluids.filter(f => JSON.stringify(f).toLowerCase().includes(q)).map(f =>
+          `<tr><td><strong>${f.name}</strong></td><td>${f.density}</td><td>${f.viscosity_pa_s}</td><td>${f.cp_j_kgk}</td><td>${f.k_w_mk}</td><td>${f.prandtl}</td><td>${f.bp_c ?? '—'}</td></tr>`
+        );
+      } else if (mode === 'spectra') {
+        head = ['Type', 'Functional Group', 'Range', 'Intensity / Mult'];
+        const all = [
+          ...DB.spectra.ir_bands_cm1.map(x => ({ type:'FT-IR', group:x.group, range:`${x.min}–${x.max} cm⁻¹`, extra:x.intensity })),
+          ...DB.spectra.nmr_shifts_ppm.map(x => ({ type:'¹H-NMR', group:x.group, range:`${x.min}–${x.max} ppm`, extra:x.typical_mult }))
+        ];
+        rows = all.filter(x => JSON.stringify(x).toLowerCase().includes(q)).map(x =>
+          `<tr><td><span class="badge">${x.type}</span></td><td><strong>${x.group}</strong></td><td><code>${x.range}</code></td><td>${x.extra}</td></tr>`
+        );
+      } else {
+        head = ['Class A', 'Class B', 'Level', 'Safety Note'];
+        rows = DB.compat.filter(x => JSON.stringify(x).toLowerCase().includes(q)).map(x =>
+          `<tr><td><strong>${x.a}</strong></td><td><strong>${x.b}</strong></td><td><span class="badge ${x.level==='DANGER'?'danger':'caution'}">${x.level}</span></td><td style="white-space:normal">${x.note}</td></tr>`
+        );
+      }
+      cnt.textContent = `${rows.length} matching records`;
+      tbl.innerHTML = `<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>`;
+    }
+    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+      mode = btn.dataset.ds;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    }));
+    document.getElementById('dbSearch').addEventListener('input', render);
+    init().catch(() => { document.getElementById('dbCount').textContent = 'Run via a local server (python3 -m http.server 8000) or GitHub Pages to load data/*.json.'; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Amr — Documentation &amp; Equations Guide</title>
+  <style>
+    :root { --bg:#121210; --card:#1b1b18; --text:#f0eee9; --muted:#a8a49c; --accent:#6c8eb5; --border:#2e2d28; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f5f2eb; --card:#ffffff; --text:#1c1b18; --muted:#5c5850; --accent:#3c5f87; --border:#ded9ce; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { max-width:960px; margin:0 auto; padding:28px 20px 12px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--border); }
+    a.btn { color:var(--text); background:var(--accent); padding:7px 14px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:600; }
+    main { max-width:960px; margin:0 auto; padding:24px 20px 60px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; margin:16px 0 28px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    h1 { margin:0; font-size:24px; } h2 { margin:28px 0 10px; font-size:18px; color:var(--accent); } h3 { margin:0 0 6px; font-size:14.5px; }
+    p, li { color:var(--muted); font-size:13.5px; }
+    code { font-family:ui-monospace,SFMono-Regular,monospace; font-size:12px; background:rgba(108,142,181,0.14); padding:2px 5px; border-radius:5px; color:var(--text); }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+    th, td { border-bottom:1px solid var(--border); padding:8px; text-align:left; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Space Amr — Documentation</h1>
+      <p style="margin:2px 0 0;">Offline-first Chemistry &amp; Chemical Engineering Studio · 32 Live Labs</p>
+    </div>
+    <a class="btn" href="../index.html">← Back to Studio</a>
+  </header>
+  <main>
+    <h2>Core Modules &amp; Pro Suite</h2>
+    <div class="grid">
+      <div class="card"><h3>OmniSolver Pro</h3><p>30+ symbolic/numeric engines: redox balancing, stoichiometry, weak acid/base cubic pH, Nernst, Faraday, Peng–Robinson/vdW EOS, CSTR/PFR sizing, Gibbs/van 't Hoff, Beer–Lambert, PubChem lookup, and in-place Auto-Fix + Undo.</p></div>
+      <div class="card"><h3>Universal Pro Lab Suite</h3><p>Available across all 32 labs: <code>Chart PNG</code>, <code>Share State Link</code> (URL hash permalink), <code>Sensitivity Sweep</code> (+ CSV export), and <code>Print Lab Sheet</code>.</p></div>
+      <div class="card"><h3>Curve Fit &amp; CSV Lab</h3><p>Linear, Poly (2/3), Exponential, Power, Arrhenius (<code>Ea</code>, <code>A</code>), and nonlinear Michaelis–Menten (<code>Vmax</code>, <code>Km</code>) with R², Adj. R², RMSE, residuals, and error bars.</p></div>
+      <div class="card"><h3>2D Draw &amp; SMILES Pro</h3><p>Interactive skeletal editor with rings, bond orders, SMILES parser, live Formula/MW/LogP/TPSA/Lipinski screening, and <code>.SVG</code> / <code>.MOL</code> exports.</p></div>
+      <div class="card"><h3>FT-IR &amp; ¹H-NMR Pro</h3><p>Overlay comparison mode, real XY/CSV instrument trace import, and NMR proton integration &amp; multiplicity table.</p></div>
+      <div class="card"><h3>Aspen Scenario Optimizer</h3><p>Side-by-side A/B/C CSTR vs PFR comparison matrix, safety-constrained Auto-Optimizer, profit trade-off plot, and HTML report export.</p></div>
+    </div>
+
+    <h2>Offline JSON Databases (<code>data/</code>)</h2>
+    <table>
+      <thead><tr><th>File</th><th>Records</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>data/compounds.json</code></td><td>30 compounds</td><td>Formula, CAS, MW, BP/MP, density, pKa, SMILES, hazards</td></tr>
+        <tr><td><code>data/fluids.json</code></td><td>12 fluids</td><td>Density, viscosity, Cp, thermal conductivity, Prandtl number</td></tr>
+        <tr><td><code>data/spectra_ref.json</code></td><td>16 bands</td><td>FT-IR wavenumber &amp; ¹H-NMR chemical shift reference ranges</td></tr>
+        <tr><td><code>data/compatibility.json</code></td><td>7 rules</td><td>High-priority chemical mixing incompatibility warnings</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Key Engineering Equations</h2>
+    <ul>
+      <li><strong>Arrhenius:</strong> <code>k = A · exp(−Ea / RT)</code></li>
+      <li><strong>Michaelis–Menten:</strong> <code>v = Vmax · [S] / (Km + [S])</code></li>
+      <li><strong>Second-Order CSTR:</strong> <code>V = (F₀/C₀) · X / [k · C₀ · (1 − X)²]</code></li>
+      <li><strong>Nernst:</strong> <code>E = E° − (RT / nF) · ln(Q)</code></li>
+      <li><strong>LMTD:</strong> <code>ΔTlm = (ΔT₁ − ΔT₂) / ln(ΔT₁ / ΔT₂)</code></li>
+    </ul>
+
+    <h2>Local Development</h2>
+    <p>Because browsers block <code>fetch('./data/*.json')</code> over raw <code>file://</code> URLs, run a tiny local server for full offline JSON loading:</p>
+    <p><code>python3 -m http.server 8000</code> → open <code>http://localhost:8000</code></p>
+  </main>
+</body>
+</html>

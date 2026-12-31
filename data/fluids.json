@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Water (25 °C)",
+    "density": 997.0,
+    "viscosity_pa_s": 0.00089,
+    "cp_j_kgk": 4181,
+    "k_w_mk": 0.607,
+    "prandtl": 6.13,
+    "bp_c": 100.0
+  },
+  {
+    "name": "Water (80 °C)",
+    "density": 971.8,
+    "viscosity_pa_s": 0.000355,
+    "cp_j_kgk": 4197,
+    "k_w_mk": 0.67,
+    "prandtl": 2.22,
+    "bp_c": 100.0
+  },
+  {
+    "name": "Ethanol (25 °C)",
+    "density": 785.0,
+    "viscosity_pa_s": 0.00107,
+    "cp_j_kgk": 2440,
+    "k_w_mk": 0.167,
+    "prandtl": 15.6,
+    "bp_c": 78.4
+  },
+  {
+    "name": "Methanol (25 °C)",
+    "density": 787.0,
+    "viscosity_pa_s": 0.000544,
+    "cp_j_kgk": 2530,
+    "k_w_mk": 0.2,
+    "prandtl": 6.88,
+    "bp_c": 64.7
+  },
+  {
+    "name": "Ethylene Glycol 50%",
+    "density": 1070.0,
+    "viscosity_pa_s": 0.0038,
+    "cp_j_kgk": 3280,
+    "k_w_mk": 0.4,
+    "prandtl": 31.2,
+    "bp_c": 107.0
+  },
+  {
+    "name": "Acetone (25 °C)",
+    "density": 784.0,
+    "viscosity_pa_s": 0.000306,
+    "cp_j_kgk": 2160,
+    "k_w_mk": 0.161,
+    "prandtl": 4.11,
+    "bp_c": 56.1
+  },
+  {
+    "name": "Benzene (25 °C)",
+    "density": 874.0,
+    "viscosity_pa_s": 0.000604,
+    "cp_j_kgk": 1740,
+    "k_w_mk": 0.144,
+    "prandtl": 7.3,
+    "bp_c": 80.1
+  },
+  {
+    "name": "Toluene (25 °C)",
+    "density": 862.0,
+    "viscosity_pa_s": 0.00056,
+    "cp_j_kgk": 1700,
+    "k_w_mk": 0.131,
+    "prandtl": 7.27,
+    "bp_c": 110.6
+  },
+  {
+    "name": "Crude Oil (Light)",
+    "density": 845.0,
+    "viscosity_pa_s": 0.0065,
+    "cp_j_kgk": 2050,
+    "k_w_mk": 0.135,
+    "prandtl": 98.7,
+    "bp_c": null
+  },
+  {
+    "name": "Diesel Fuel (25 °C)",
+    "density": 835.0,
+    "viscosity_pa_s": 0.003,
+    "cp_j_kgk": 2090,
+    "k_w_mk": 0.128,
+    "prandtl": 49.0,
+    "bp_c": 210.0
+  },
+  {
+    "name": "Glycerol (25 °C)",
+    "density": 1261.0,
+    "viscosity_pa_s": 0.934,
+    "cp_j_kgk": 2430,
+    "k_w_mk": 0.285,
+    "prandtl": 7960.0,
+    "bp_c": 290.0
+  },
+  {
+    "name": "Air (25 °C, 1 atm)",
+    "density": 1.184,
+    "viscosity_pa_s": 1.85e-05,
+    "cp_j_kgk": 1007,
+    "k_w_mk": 0.0262,
+    "prandtl": 0.71,
+    "bp_c": null
+  }
+]

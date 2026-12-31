@@ -1,0 +1,102 @@
+{
+  "ir_bands_cm1": [
+    {
+      "group": "O–H stretch (Alcohol, H-bonded)",
+      "min": 3200,
+      "max": 3550,
+      "intensity": "Strong, broad"
+    },
+    {
+      "group": "O–H stretch (Carboxylic acid)",
+      "min": 2500,
+      "max": 3300,
+      "intensity": "Very broad"
+    },
+    {
+      "group": "N–H stretch (Amine / Amide)",
+      "min": 3300,
+      "max": 3500,
+      "intensity": "Medium"
+    },
+    {
+      "group": "C–H stretch (sp³ alkane)",
+      "min": 2850,
+      "max": 3000,
+      "intensity": "Medium–Strong"
+    },
+    {
+      "group": "C–H stretch (sp² alkene/aromatic)",
+      "min": 3000,
+      "max": 3100,
+      "intensity": "Medium"
+    },
+    {
+      "group": "C≡N / C≡C stretch",
+      "min": 2100,
+      "max": 2260,
+      "intensity": "Weak–Strong, sharp"
+    },
+    {
+      "group": "C=O stretch (Ketone/Aldehyde/Acid)",
+      "min": 1680,
+      "max": 1750,
+      "intensity": "Very strong, sharp"
+    },
+    {
+      "group": "C=C stretch (Aromatic)",
+      "min": 1450,
+      "max": 1600,
+      "intensity": "Variable"
+    },
+    {
+      "group": "C–O stretch (Alcohol/Ester/Ether)",
+      "min": 1050,
+      "max": 1300,
+      "intensity": "Strong"
+    }
+  ],
+  "nmr_shifts_ppm": [
+    {
+      "group": "Aldehyde (–CHO)",
+      "min": 9.5,
+      "max": 10.5,
+      "typical_mult": "s / d"
+    },
+    {
+      "group": "Carboxylic acid (–COOH)",
+      "min": 10.5,
+      "max": 13.0,
+      "typical_mult": "br s"
+    },
+    {
+      "group": "Aromatic (Ar–H)",
+      "min": 6.5,
+      "max": 8.5,
+      "typical_mult": "m / d"
+    },
+    {
+      "group": "Alkene (=CH)",
+      "min": 4.5,
+      "max": 6.5,
+      "typical_mult": "d / t / m"
+    },
+    {
+      "group": "Adjacent to O/X (–CH–O–)",
+      "min": 3.3,
+      "max": 4.3,
+      "typical_mult": "q / t / s"
+    },
+    {
+      "group": "Alpha to Carbonyl (–CH–C=O)",
+      "min": 2.0,
+      "max": 2.6,
+      "typical_mult": "s / q"
+    },
+    {
+      "group": "Alkyl (R–CH3, R–CH2–R)",
+      "min": 0.7,
+      "max": 1.8,
+      "typical_mult": "t / s / m"
+    }
+  ]
+}

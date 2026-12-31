@@ -1,0 +1,44 @@
+[
+  {
+    "a": "Strong Acid",
+    "b": "Bleach (NaClO)",
+    "level": "DANGER",
+    "note": "Releases toxic Chlorine gas (Cl₂). Never mix."
+  },
+  {
+    "a": "Strong Acid",
+    "b": "Strong Base",
+    "level": "CAUTION",
+    "note": "Highly exothermic neutralization; add slowly with cooling."
+  },
+  {
+    "a": "Strong Acid",
+    "b": "Cyanides",
+    "level": "DANGER",
+    "note": "Generates lethal Hydrogen Cyanide gas (HCN)."
+  },
+  {
+    "a": "Bleach (NaClO)",
+    "b": "Ammonia",
+    "level": "DANGER",
+    "note": "Produces toxic Chloramine vapors (NH₂Cl / NCl₃)."
+  },
+  {
+    "a": "Oxidizer",
+    "b": "Flammable Organic",
+    "level": "DANGER",
+    "note": "Severe fire / explosion hazard on contact or heating."
+  },
+  {
+    "a": "Peroxide",
+    "b": "Strong Acid",
+    "level": "DANGER",
+    "note": "Risk of explosive organic peroxide formation."
+  },
+  {
+    "a": "Water-Reactive Metal",
+    "b": "Water / Acid",
+    "level": "DANGER",
+    "note": "Violent H₂ gas evolution and ignition risk."
+  }
+]
