@@ -1033,3 +1033,38 @@ body.light-theme table tbody td {
     box-shadow: none !important;
   }
 }
+
+/* =========================================================
+   PERIODIC TABLE CONTRAST FIX (Dark & Light Mode)
+   ========================================================= */
+.pt-cell,
+.pt-cell .z,
+.pt-cell .sym,
+.pt-cell .mass,
+body.light-theme .pt-cell,
+body.light-theme .pt-cell .z,
+body.light-theme .pt-cell .sym,
+body.light-theme .pt-cell .mass {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+}
+.pt-cell .z { opacity: 0.88 !important; }
+.pt-cell .mass { opacity: 0.82 !important; }
+body.light-theme .pt-cell {
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+}
+body.light-theme .pt-cell:hover {
+  border-color: #2563eb !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+}
+body.light-theme .pt-detail,
+body.light-theme .pt-detail div,
+body.light-theme .pt-detail strong,
+body.light-theme .pt-detail span {
+  background-color: transparent !important;
+  color: #1e293b !important;
+}
+body.light-theme .pt-detail {
+  background: #f4f6fb !important;
+  border-color: rgba(30, 41, 59, 0.16) !important;
+}
