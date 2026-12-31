@@ -495,3 +495,541 @@
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* =========================================================
+   EYE-COMFORT & STUDIO POLISH PASS (Linear / Raycast calm)
+   ========================================================= */
+:root {
+  --cyan: #6c8eb5 !important;
+  --accent: #6c8eb5 !important;
+  --emerald: #6f9e8c !important;
+  --green: #6f9e8c !important;
+  --amber: #c49a5c !important;
+  --rose: #b86f73 !important;
+  --violet: #8e82ad !important;
+  --cyan-soft: rgba(108, 142, 181, 0.14) !important;
+  --emerald-soft: rgba(111, 158, 140, 0.14) !important;
+}
+body.light, [data-theme="light"] {
+  --cyan: #3c5f87 !important;
+  --accent: #3c5f87 !important;
+  --emerald: #3d705d !important;
+  --green: #3d705d !important;
+}
+
+/* Custom subtle scrollbars (kills harsh white OS scrollbar) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.24) transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 142, 181, 0.45);
+}
+
+/* Clean, calm custom range sliders (kills chunky white browser default) */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px !important;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22) !important;
+  outline: none;
+  cursor: pointer;
+  border: none !important;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #8fb0d4;
+  border: 2px solid #181815;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #a8c5e5;
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #8fb0d4;
+  border: 2px solid #181815;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Even, calm KPI cards (no awkward wrapping onto 2 lines) */
+.kpis, .kpi-grid {
+  align-items: stretch !important;
+}
+.kpi {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: 88px !important;
+  padding: 14px 16px !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  border-radius: 12px !important;
+}
+.kpi .label, .kpi .k-label {
+  font-size: 10.5px !important;
+  letter-spacing: 0.06em !important;
+  color: rgba(226, 232, 240, 0.56) !important;
+}
+.kpi .val, .kpi .k-val {
+  font-size: clamp(16px, 1.45vw, 21px) !important;
+  line-height: 1.25 !important;
+  color: #f0eee9 !important;
+  font-variant-numeric: tabular-nums;
+  white-space: normal !important;
+  word-break: break-word;
+}
+.kpi .sub, .kpi .k-sub {
+  font-size: 11.5px !important;
+  color: #7ca392 !important;
+}
+
+/* Softer control readouts & cleaner numeric boxes */
+.control-top .val {
+  color: #93b3d6 !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600 !important;
+}
+.range-num, input[type="number"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  color: #eceae4 !important;
+  border-radius: 8px !important;
+}
+
+/* Calm header buttons & OmniSolver container */
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.card {
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
+  box-shadow: none !important;
+}
+
+
+
+
+
+
+/* =========================================================
+   BLUE + BLACK DARK MODE ON DEEP PURPLE GRADIENT BACKGROUND
+   (Light mode stays fully synced via body.light-theme)
+   ========================================================= */
+:root {
+  --cyan: #60a5fa !important;
+  --accent: #3b82f6 !important;
+  --emerald: #6fa89b !important;
+  --green: #6fa89b !important;
+  --amber: #cfa97c !important;
+  --rose: #c78d95 !important;
+  --violet: #a699c2 !important;
+  --cyan-soft: rgba(59, 130, 246, 0.16) !important;
+  --emerald-soft: rgba(111, 168, 155, 0.14) !important;
+  --border: rgba(96, 165, 250, 0.16) !important;
+  --text: #eef2f7 !important;
+  --muted: #9aa7b8 !important;
+}
+
+/* ---------- DARK MODE: Deep Purple Gradient BG + Black & Blue UI ---------- */
+body {
+  background-color: #1c1333 !important;
+  background-image:
+    radial-gradient(ellipse 68% 55% at 14% 8%, rgba(124, 58, 237, 0.28), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 86% 14%, rgba(79, 70, 229, 0.22), transparent 60%),
+    radial-gradient(ellipse 58% 48% at 72% 94%, rgba(109, 40, 217, 0.20), transparent 62%),
+    linear-gradient(140deg, #150f26 0%, #231642 42%, #2b1a4d 72%, #131229 100%) !important;
+  background-size: 100% 100% !important;
+  background-attachment: fixed !important;
+  color: #eef2f7 !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+header, .card, .omni-bar, .omni-box, .sidebar, .sidebar-rail, aside {
+  background: rgba(12, 14, 18, 0.92) !important;
+  border-color: rgba(96, 165, 250, 0.16) !important;
+  color: #eef2f7 !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38) !important;
+}
+.kpi {
+  background: rgba(18, 22, 30, 0.85) !important;
+  border: 1px solid rgba(96, 165, 250, 0.16) !important;
+}
+.kpi .val, .kpi .k-val { color: #f8fafc !important; }
+.kpi .label, .kpi .k-label { color: #94a3b8 !important; }
+.kpi .sub, .kpi .k-sub { color: #60a5fa !important; }
+.control-top .val { color: #60a5fa !important; font-weight: 600 !important; }
+.control-top label, .field label, .hint { color: #a7b4c4 !important; }
+
+.range-num, input[type="number"], input[type="text"], select, textarea {
+  background: rgba(8, 10, 14, 0.88) !important;
+  border: 1px solid rgba(96, 165, 250, 0.22) !important;
+  color: #eef2f7 !important;
+}
+.btn, .omni-chip, .cat-pill, .tab {
+  color: #dbe4ef !important;
+  border-color: rgba(96, 165, 250, 0.18) !important;
+}
+.tab:hover, .btn:hover, .omni-chip:hover {
+  background: rgba(59, 130, 246, 0.14) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+}
+.tab.active, .btn-primary, .cat-pill.active, .sidebar-rail nav.tabs .tab.active {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+  color: #ffffff !important;
+}
+input[type="range"]::-webkit-slider-runnable-track { background: rgba(148, 163, 184, 0.24) !important; }
+input[type="range"]::-moz-range-track { background: rgba(148, 163, 184, 0.24) !important; }
+input[type="range"]::-webkit-slider-thumb {
+  background: #60a5fa !important;
+  border: 2px solid #0c0e12 !important;
+}
+input[type="range"]::-moz-range-thumb {
+  background: #60a5fa !important;
+  border: 2px solid #0c0e12 !important;
+}
+*::-webkit-scrollbar-thumb { background: rgba(96, 165, 250, 0.26) !important; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(96, 165, 250, 0.50) !important; }
+
+/* ---------- LIGHT MODE (body.light-theme) ---------- */
+body.light-theme, body.light, [data-theme="light"] {
+  --cyan: #2563eb !important;
+  --accent: #2563eb !important;
+  --emerald: #3f7361 !important;
+  --green: #3f7361 !important;
+  --amber: #9a6c30 !important;
+  --rose: #9c4c58 !important;
+  --violet: #6b5899 !important;
+  --border: rgba(30, 41, 59, 0.12) !important;
+  --text: #1e293b !important;
+  --muted: #526277 !important;
+
+  background-color: #f0edf5 !important;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 12% 4%, rgba(168, 148, 214, 0.22), transparent 62%),
+    radial-gradient(ellipse 58% 48% at 88% 12%, rgba(96, 165, 250, 0.16), transparent 60%),
+    linear-gradient(140deg, #f3f0f8 0%, #ebe7f3 52%, #f5f1f7 100%) !important;
+  background-attachment: fixed !important;
+  color: #1e293b !important;
+}
+body.light-theme header, body.light-theme .card, body.light-theme .omni-bar, body.light-theme .omni-box,
+body.light-theme .sidebar, body.light-theme .sidebar-rail, body.light-theme aside,
+body.light-theme #omniMoreDrawer, body.light-theme .omni-out, body.light-theme .pubchem-card,
+body.light header, body.light .card, body.light .omni-box, body.light .sidebar-rail {
+  background: rgba(255, 255, 255, 0.93) !important;
+  border-color: rgba(30, 41, 59, 0.11) !important;
+  color: #1e293b !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+}
+body.light-theme h1, body.light-theme h2, body.light-theme h3, body.light-theme strong,
+body.light-theme .omni-title, body.light-theme .brand-title {
+  color: #0f172a !important;
+}
+body.light-theme .control-top label, body.light-theme .field label, body.light-theme .hint, body.light-theme p {
+  color: #475569 !important;
+}
+body.light-theme .control-top .val { color: #2563eb !important; }
+body.light-theme .kpi {
+  background: rgba(241, 245, 249, 0.9) !important;
+  border: 1px solid rgba(30, 41, 59, 0.10) !important;
+}
+body.light-theme .kpi .val, body.light-theme .kpi .k-val { color: #0f172a !important; }
+body.light-theme .kpi .label, body.light-theme .kpi .k-label { color: #526277 !important; }
+body.light-theme .kpi .sub, body.light-theme .kpi .k-sub { color: #2563eb !important; }
+body.light-theme .range-num, body.light-theme input[type="number"], body.light-theme input[type="text"],
+body.light-theme select, body.light-theme textarea {
+  background: #ffffff !important;
+  border: 1px solid rgba(30, 41, 59, 0.18) !important;
+  color: #1e293b !important;
+}
+body.light-theme .btn, body.light-theme .omni-chip, body.light-theme .cat-pill, body.light-theme .tab {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(30, 41, 59, 0.14) !important;
+  color: #1e293b !important;
+}
+body.light-theme .tab:hover, body.light-theme .btn:hover, body.light-theme .omni-chip:hover {
+  background: rgba(37, 99, 235, 0.10) !important;
+}
+body.light-theme .tab.active, body.light-theme .btn-primary, body.light-theme .cat-pill.active,
+body.light-theme .sidebar-rail nav.tabs .tab.active {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+body.light-theme input[type="range"]::-webkit-slider-thumb { background: #2563eb !important; border: 2px solid #ffffff !important; }
+body.light-theme input[type="range"]::-moz-range-thumb { background: #2563eb !important; border: 2px solid #ffffff !important; }
+body.light-theme canvas { background: #0f141c !important; border: 1px solid rgba(30, 41, 59, 0.16) !important; border-radius: 10px; }
+body.light-theme *::-webkit-scrollbar-thumb { background: rgba(30, 41, 59, 0.22) !important; }
+body.light-theme *::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.45) !important; }
+
+/* =========================================================
+   LIGHT MODE HARDCODED-DARK-BOX & HOVER KILL SWITCH
+   ========================================================= */
+body.light-theme #bpSteps,
+body.light-theme #incVerdict,
+body.light-theme #bpCustomBox,
+body.light-theme #omniMoreDrawer,
+body.light-theme #specMatches > div,
+body.light-theme #cfSummary > div,
+body.light-theme #cdProps > div {
+  background: #f4f6fb !important;
+  color: #1e293b !important;
+  border-color: rgba(30, 41, 59, 0.16) !important;
+}
+body.light-theme #incVerdict {
+  background: #fef2f2 !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+}
+body.light-theme #bpSteps strong,
+body.light-theme #incVerdict strong,
+body.light-theme #bpSteps div,
+body.light-theme #incVerdict div,
+body.light-theme #specMatches div,
+body.light-theme #cfSummary div,
+body.light-theme #cdProps div {
+  color: #1e293b !important;
+}
+body.light-theme #incVerdict b,
+body.light-theme #incVerdict span[style*="color"] {
+  filter: brightness(0.78);
+}
+
+/* Fix sidebar tab hover turning black in Light Mode */
+body.light-theme .sidebar-rail nav.tabs .tab:hover,
+body.light-theme nav.tabs .tab:hover,
+body.light-theme .tab:hover,
+body.light-theme .sidebar-rail nav.tabs .tab:focus {
+  background: rgba(37, 99, 235, 0.12) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(37, 99, 235, 0.28) !important;
+}
+body.light-theme .sidebar-rail nav.tabs .tab.active:hover,
+body.light-theme nav.tabs .tab.active:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
+  color: #ffffff !important;
+}
+/* Catch any remaining inline dark backgrounds inside panels in Light Mode */
+body.light-theme .panel div[style*="background:#141411"],
+body.light-theme .panel div[style*="background: #141411"],
+body.light-theme .panel div[style*="background:rgba(15,23,42"],
+body.light-theme .panel div[style*="background: rgba(15,23,42"],
+body.light-theme .panel div[style*="background:rgba(0,0,0,0.2"],
+body.light-theme .panel div[style*="background: rgba(0, 0, 0, 0.2"] {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border-color: rgba(30, 41, 59, 0.14) !important;
+}
+body.light-theme .panel code,
+body.light-theme .panel pre {
+  background: #eef2f7 !important;
+  color: #0f172a !important;
+}
+
+/* =========================================================
+   FLAGSHIP LAUNCH POLISH (Typography, Depth, Motion, Tables, Print)
+   ========================================================= */
+html { scroll-behavior: smooth; }
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Refined headings & numeric clarity */
+h1, .brand-title { letter-spacing: -0.025em !important; font-weight: 700 !important; }
+h2 {
+  letter-spacing: -0.015em !important;
+  font-weight: 650 !important;
+  font-size: 16.5px !important;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.14);
+  margin-bottom: 14px !important;
+}
+body.light-theme h2 {
+  border-bottom-color: rgba(30, 41, 59, 0.09) !important;
+}
+.kpi .val, .kpi .k-val, .control-top .val, td, .range-num {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Elevated, crisp card geometry & spacing */
+header {
+  border-radius: 16px !important;
+  padding: 14px 18px !important;
+}
+.card {
+  border-radius: 16px !important;
+  padding: 18px 20px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  border-color: rgba(96, 165, 250, 0.26) !important;
+}
+body.light-theme .card:hover {
+  border-color: rgba(37, 99, 235, 0.22) !important;
+}
+
+/* KPI micro-lift & crisp visual hierarchy */
+.kpi {
+  border-radius: 12px !important;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.16s ease !important;
+}
+.kpi:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.34) !important;
+}
+body.light-theme .kpi:hover {
+  border-color: rgba(37, 99, 235, 0.30) !important;
+}
+
+/* Brand emblem glow */
+.logo, .brand-logo, header svg:first-of-type {
+  filter: drop-shadow(0 2px 10px rgba(59, 130, 246, 0.28));
+}
+
+/* Tactile buttons, chips & keyboard focus rings */
+.btn, .omni-chip, .cat-pill, .tab {
+  border-radius: 10px !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease !important;
+}
+.btn:active, .omni-chip:active, .cat-pill:active, .tab:active {
+  transform: scale(0.985);
+}
+.btn-primary {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.42) !important;
+  transform: translateY(-1px);
+}
+:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.72) !important;
+  outline-offset: 2px !important;
+}
+
+/* Command-palette polish for OmniSolver */
+.omni-box, .omni-bar {
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+}
+input[type="text"], input[type="number"], select, textarea {
+  border-radius: 9px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
+}
+
+/* Clean framed canvases */
+canvas {
+  border-radius: 12px !important;
+  border: 1px solid rgba(96, 165, 250, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+body.light-theme canvas {
+  border: 1px solid rgba(30, 41, 59, 0.14) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+/* Polished data tables (Optimizer, Sensitivity Sweep, NMR Integration) */
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+table thead th {
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #93c5fd !important;
+  background: rgba(59, 130, 246, 0.10);
+  padding: 9px 10px !important;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.22) !important;
+}
+body.light-theme table thead th {
+  color: #1e40af !important;
+  background: rgba(37, 99, 235, 0.08) !important;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.20) !important;
+}
+table tbody tr:hover td {
+  background: rgba(59, 130, 246, 0.06);
+}
+body.light-theme table tbody tr:hover td {
+  background: rgba(37, 99, 235, 0.05) !important;
+}
+body.light-theme table tbody td {
+  color: #1e293b !important;
+  border-bottom-color: rgba(30, 41, 59, 0.09) !important;
+}
+
+/* Sidebar smooth spacing */
+.sidebar-rail nav.tabs .tab {
+  margin-bottom: 3px;
+  padding: 9px 11px !important;
+}
+
+/* Subtle panel fade-in on tab switch */
+.panel.active {
+  animation: spaceAmrFadeIn 0.22s ease;
+}
+@keyframes spaceAmrFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Clean Lab Sheet print output */
+@media print {
+  body, body.light-theme {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+  .sidebar-rail, .sidebar, .omni-box, .omni-bar, #proSuiteBar, header .btn, button {
+    display: none !important;
+  }
+  .card, .kpi {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    break-inside: avoid;
+  }
+  canvas {
+    border: 1px solid #94a3b8 !important;
+    box-shadow: none !important;
+  }
+}

@@ -143,8 +143,8 @@ const I18N = {
       const { ctx, w, h } = setupCanvas(petroCanvas);
       const pad = { l: 50, r: 22, t: 18, b: 40 };
       const { sx, sy } = drawAxes(ctx, w, h, pad, 0.72, 1.02, 5, 68, "Specific Gravity SG₆₀°F", "API Gravity (°API)");
-      plotLine(ctx, sgs, apis, sx, sy, "#22d3ee", 2.8);
-      [[sg1, a1, "#fbbf24"], [sg2, a2, "#fbbf24"], [bSg, bApi, "#34d399"]].forEach(([x, y, c], i) => {
+      plotLine(ctx, sgs, apis, sx, sy, "#7fa3cc", 2.8);
+      [[sg1, a1, "#c49a5c"], [sg2, a2, "#c49a5c"], [bSg, bApi, "#6f9e8c"]].forEach(([x, y, c], i) => {
         ctx.fillStyle = c; ctx.beginPath(); ctx.arc(sx(x), sy(y), i === 2 ? 7 : 5, 0, Math.PI * 2); ctx.fill();
       });
       lastCsv = { name: "petroleum_blend.csv", text: `Stream,API,SG_60F,Volume_bbl\nStream1,${a1},${sg1.toFixed(5)},${v1}\nStream2,${a2},${sg2.toFixed(5)},${v2}\nBlend,${bApi.toFixed(3)},${bSg.toFixed(5)},${v1+v2}\n` };
@@ -176,7 +176,7 @@ const I18N = {
       const { sx, sy } = drawAxes(ctx, w, h, pad, 0, 135, 0, yMax, "Temperature (°C)", "Vapor Pressure (mmHg)");
       ctx.save(); ctx.strokeStyle = "rgba(52,211,153,0.5)"; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(pad.l, sy(760)); ctx.lineTo(w - pad.r, sy(760)); ctx.stroke(); ctx.restore();
-      plotLine(ctx, ts, ps, sx, sy, "#22d3ee", 2.8);
+      plotLine(ctx, ts, ps, sx, sy, "#7fa3cc", 2.8);
       ctx.fillStyle = "#fb7185"; ctx.beginPath(); ctx.arc(sx(T), sy(Math.min(pNow, yMax)), 6.5, 0, Math.PI * 2); ctx.fill();
       lastCsv = { name: `${sub}_antoine.csv`, text: "T_C,Psat_mmHg\n" + ts.map((t, i) => `${t},${ps[i].toFixed(2)}`).join("\n") };
     }
@@ -205,7 +205,7 @@ const I18N = {
       const pad = { l: 50, r: 22, t: 18, b: 40 };
       const { sx, sy } = drawAxes(ctx, w, h, pad, 0, 40, 0, a0 * 1.05, "Time t (s)", "Concentration [A] (mol/L)");
       plotLine(ctx, ts, yBase, sx, sy, "#94a3b8", 2.0, [5, 4]);
-      plotLine(ctx, ts, yHot, sx, sy, "#22d3ee", 2.8);
+      plotLine(ctx, ts, yHot, sx, sy, "#7fa3cc", 2.8);
       lastCsv = { name: "kinetics_arrhenius.csv", text: "t_s,A_300K,A_T\n" + ts.map((t, i) => `${t},${yBase[i].toFixed(4)},${yHot[i].toFixed(4)}`).join("\n") };
     }
     [kN, kA0, kK, kEa, kT].forEach(el => el.addEventListener("input", drawKinetics));
@@ -233,7 +233,7 @@ const I18N = {
       const pad = { l: 58, r: 22, t: 18, b: 40 };
       const { sx, sy } = drawAxes(ctx, w, h, pad, 0, X * 100, 0, Math.max(...yc, ...yp) * 1.08, "Conversion X (%)", "Reactor Volume (L)");
       plotLine(ctx, xs, yc, sx, sy, "#fb7185", 2.8);
-      plotLine(ctx, xs, yp, sx, sy, "#34d399", 2.8);
+      plotLine(ctx, xs, yp, sx, sy, "#6f9e8c", 2.8);
       lastCsv = { name: "reactor_comparison.csv", text: "Conversion_pct,CSTR_L,PFR_L\n" + xs.map((x, i) => `${x.toFixed(2)},${yc[i].toFixed(3)},${yp[i].toFixed(3)}`).join("\n") };
     }
     [rX, rN, rV0, rCa0, rK].forEach(el => el.addEventListener("input", drawReactor));
@@ -252,7 +252,7 @@ const I18N = {
       thMixOut.textContent = `${((mH * tH + 2 * 20) / (mH + 2)).toFixed(1)} °C`;
 
       const { ctx, w, h } = setupCanvas(thermoCanvas);
-      const bars = [["Useful Work", wAct, "#34d399"], ["Lost Work", lost, "#fbbf24"], ["Carnot Reject", qRej, "#fb7185"]];
+      const bars = [["Useful Work", wAct, "#6f9e8c"], ["Lost Work", lost, "#c49a5c"], ["Carnot Reject", qRej, "#fb7185"]];
       const padL = 110, maxW = w - padL - 60, bh = 54, gap = 36, startY = 48;
       ctx.font = "13px Inter, Segoe UI, sans-serif";
       bars.forEach(([lbl, val, col], idx) => {
@@ -297,9 +297,9 @@ const I18N = {
       const { ctx, w, h } = setupCanvas(titrationCanvas);
       const pad = { l: 48, r: 22, t: 18, b: 40 };
       const { sx, sy } = drawAxes(ctx, w, h, pad, 0, vMax, 0, 14, "Base Volume Added (mL)", "pH");
-      plotLine(ctx, xs, ys, sx, sy, "#22d3ee", 2.8);
+      plotLine(ctx, xs, ys, sx, sy, "#7fa3cc", 2.8);
       ctx.fillStyle = "#fb7185"; ctx.beginPath(); ctx.arc(sx(eqVol), sy(eqPh), 6, 0, Math.PI * 2); ctx.fill();
-      if (isWeakAcid) { ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(sx(eqVol / 2), sy(pka), 5.5, 0, Math.PI * 2); ctx.fill(); }
+      if (isWeakAcid) { ctx.fillStyle = "#c49a5c"; ctx.beginPath(); ctx.arc(sx(eqVol / 2), sy(pka), 5.5, 0, Math.PI * 2); ctx.fill(); }
       lastCsv = { name: "titration.csv", text: "V_mL,pH\n" + xs.map((x, i) => `${x.toFixed(3)},${ys[i].toFixed(4)}`).join("\n") };
     }
     acidWeakBtn.onclick = () => { isWeakAcid = true; acidWeakBtn.classList.add("active"); acidStrongBtn.classList.remove("active"); drawTitration(); };
@@ -336,7 +336,7 @@ const I18N = {
       const { ctx, w, h } = setupCanvas(pvCanvas);
       const pad = { l: 54, r: 22, t: 18, b: 40 };
       const { sx, sy } = drawAxes(ctx, w, h, pad, vMin, vMax, Math.min(0, ...pV, ...pP), Math.min(Math.max(...pI, ...pV, ...pP)*1.05, Math.max(...pI)*1.4), "Volume (L)", "Pressure (atm)");
-      plotLine(ctx, vs, pI, sx, sy, "#94a3b8", 2, [6, 5]); plotLine(ctx, vs, pV, sx, sy, "#22d3ee", 2.6); plotLine(ctx, vs, pP, sx, sy, "#fbbf24", 2.6);
+      plotLine(ctx, vs, pI, sx, sy, "#94a3b8", 2, [6, 5]); plotLine(ctx, vs, pV, sx, sy, "#7fa3cc", 2.6); plotLine(ctx, vs, pP, sx, sy, "#c49a5c", 2.6);
       lastCsv = { name: `${key}_pv.csv`, text: "V_L,Ideal,vdW,PR\n" + vs.map((v, i) => `${v.toFixed(4)},${pI[i].toFixed(3)},${pV[i].toFixed(3)},${pP[i].toFixed(3)}`).join("\n") };
     }
     [gSpecies, gT, gN, gVmax].forEach(el => el.addEventListener("input", drawRealGas));
@@ -348,7 +348,7 @@ const I18N = {
       H2SO3: { pkas: [1.85, 7.20], labels: ["H₂SO₃", "HSO₃⁻", "SO₃²⁻"] },
       Citric: { pkas: [3.13, 4.76, 6.40], labels: ["H₃Cit", "H₂Cit⁻", "HCit²⁻", "Cit³⁻"] },
     };
-    const SPEC_COLORS = ["#22d3ee", "#34d399", "#fbbf24", "#fb7185"];
+    const SPEC_COLORS = ["#7fa3cc", "#6f9e8c", "#c49a5c", "#fb7185"];
     function alphas(pkas, ph) {
       const h = Math.pow(10, -ph), n = pkas.length, kas = pkas.map(p => Math.pow(10, -p)), terms = [];
       for (let i = 0; i <= n; i++) { let p = 1; for (let j = 0; j < i; j++) p *= kas[j]; terms.push(Math.pow(h, n - i) * p); }
@@ -381,7 +381,7 @@ const I18N = {
       const vTot = vm + vcp + vt, uq = Math.sqrt(vTot);
       uResult.textContent = `${q.toFixed(0)} ± ${uq.toFixed(1)} J`;
       uRelPct.textContent = `±${((uq / q) * 100).toFixed(2)}% relative`;
-      uBars.innerHTML = [["Mass m", vm, "#22d3ee"], ["Spec. heat cₚ", vcp, "#a78bfa"], ["ΔT (Ti & Tf)", vt, "#fbbf24"]].map(([lbl, v, col]) => {
+      uBars.innerHTML = [["Mass m", vm, "#7fa3cc"], ["Spec. heat cₚ", vcp, "#a78bfa"], ["ΔT (Ti & Tf)", vt, "#c49a5c"]].map(([lbl, v, col]) => {
         const pct = vTot > 0 ? (v / vTot) * 100 : 0;
         return `<div class="bar-row"><span class="el" style="width:105px;color:${col}">${lbl}</span><div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${col}"></div></div><span class="bar-pct">${pct.toFixed(1)}%</span></div>`;
       }).join("");
@@ -477,7 +477,7 @@ const I18N = {
       const pad = { l: 54, r: 22, t: 18, b: 40 };
       const yMin = Math.min(...ys) - 0.1, yMax = Math.max(...ys) + 0.1;
       const { sx, sy } = drawAxes(ctx, w, h, pad, -6, 6, yMin, yMax, "log₁₀(Q)", "Cell Potential E (V)");
-      plotLine(ctx, xs, ys, sx, sy, "#22d3ee", 2.8);
+      plotLine(ctx, xs, ys, sx, sy, "#7fa3cc", 2.8);
       ctx.fillStyle = "#fb7185"; ctx.beginPath(); ctx.arc(sx(logQ), sy(eNow), 6.5, 0, Math.PI * 2); ctx.fill();
       lastCsv = { name: "nernst_curve.csv", text: "log10Q,E_cell_V\n" + xs.map((x, i) => `${x},${ys[i].toFixed(4)}`).join("\n") };
     }
@@ -485,8 +485,8 @@ const I18N = {
 
     // 12. SPECTROSCOPY & BEER-LAMBERT
     function wlToHex(nm) {
-      if (nm < 440) return "#7c3aed"; if (nm < 490) return "#2563eb"; if (nm < 520) return "#06b6d4";
-      if (nm < 565) return "#10b981"; if (nm < 595) return "#eab308"; if (nm < 625) return "#f97316"; return "#ef4444";
+      if (nm < 440) return "#7c3aed"; if (nm < 490) return "#2563eb"; if (nm < 520) return "#6c8eb5";
+      if (nm < 565) return "#6f9e8c"; if (nm < 595) return "#eab308"; if (nm < 625) return "#f97316"; return "#ef4444";
     }
     function drawSpectro() {
       const eps = +spEps.value, b = +spB.value, cMm = +spC.value, lam = +spLam.value;
@@ -498,13 +498,13 @@ const I18N = {
       spTrans.textContent = `${T.toFixed(2)}%`;
       spEv.textContent = `${(1239.84 / lam).toFixed(2)} eV`;
       spColorName.textContent = lam < 440 ? "Violet" : lam < 490 ? "Blue" : lam < 520 ? "Cyan" : lam < 565 ? "Green" : lam < 595 ? "Yellow" : lam < 625 ? "Orange" : "Red";
-      spBand.style.background = `linear-gradient(90deg,#6d28d9,#2563eb,#06b6d4,#10b981,#eab308,#f97316,#ef4444)`;
+      spBand.style.background = `linear-gradient(90deg,#6d28d9,#2563eb,#6c8eb5,#6f9e8c,#eab308,#f97316,#ef4444)`;
       const xs = [], ys = [];
       for (let i = 0; i <= 40; i++) { const c = (2.0 * i) / 40; xs.push(c); ys.push(eps * b * c / 1000); }
       const { ctx, w, h } = setupCanvas(spectroCanvas);
       const pad = { l: 50, r: 22, t: 18, b: 40 };
       const { sx, sy } = drawAxes(ctx, w, h, pad, 0, 2.0, 0, Math.max(...ys, A) * 1.1, "Concentration (mmol/L)", "Absorbance A");
-      plotLine(ctx, xs, ys, sx, sy, "#34d399", 2.8);
+      plotLine(ctx, xs, ys, sx, sy, "#6f9e8c", 2.8);
       ctx.fillStyle = wlToHex(lam); ctx.beginPath(); ctx.arc(sx(cMm), sy(A), 7, 0, Math.PI * 2); ctx.fill();
       lastCsv = { name: "beer_lambert.csv", text: "conc_mM,Absorbance\n" + xs.map((x, i) => `${x.toFixed(3)},${ys[i].toFixed(4)}`).join("\n") };
     }
@@ -545,8 +545,8 @@ const I18N = {
       const { ctx, w, h } = setupCanvas(bufferCanvas);
       const pad = { l: 54, r: 22, t: 18, b: 40 };
       const { sx, sy } = drawAxes(ctx, w, h, pad, 0, 14, 0, Math.min(Math.max(...ys) * 1.08, ct * 0.8), "pH", "Buffer Capacity β");
-      plotLine(ctx, xs, ys, sx, sy, "#22d3ee", 2.8);
-      ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(sx(phNow), sy(Math.min(beta(phNow), ct * 0.8)), 6.5, 0, Math.PI * 2); ctx.fill();
+      plotLine(ctx, xs, ys, sx, sy, "#7fa3cc", 2.8);
+      ctx.fillStyle = "#c49a5c"; ctx.beginPath(); ctx.arc(sx(phNow), sy(Math.min(beta(phNow), ct * 0.8)), 6.5, 0, Math.PI * 2); ctx.fill();
     }
     [bfPka, bfC, bfRatio, spSalt, spIon].forEach(el => el.addEventListener("input", drawBuffer));
 
@@ -599,8 +599,8 @@ const I18N = {
       const { ctx, w, h } = setupCanvas(maxwellCanvas);
       const pad = { l: 52, r: 22, t: 18, b: 40 };
       const { sx, sy } = drawAxes(ctx, w, h, pad, 0, vMax, 0, Math.max(...ys) * 1.1, "Speed v (m/s)", "f(v) × 10³");
-      plotLine(ctx, xs, ys, sx, sy, "#22d3ee", 2.8);
-      ctx.save(); ctx.strokeStyle = "#fbbf24"; ctx.setLineDash([5, 4]);
+      plotLine(ctx, xs, ys, sx, sy, "#7fa3cc", 2.8);
+      ctx.save(); ctx.strokeStyle = "#c49a5c"; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(sx(vrms), pad.t); ctx.lineTo(sx(vrms), h - pad.b); ctx.stroke(); ctx.restore();
     }
     [mbT, mbM, sfS, sfL, sfE].forEach(el => el.addEventListener("input", drawMaxwell));
@@ -1499,8 +1499,8 @@ const I18N = {
     // ---------- 20. INTERACTIVE VSEPR 3D MOLECULE STUDIO (42 COMPOUNDS) ----------
     const MOL_COLORS = {
       H: "#e2e8f0", C: "#64748b", N: "#3b82f6", O: "#ef4444", F: "#22c55e",
-      B: "#f97316", S: "#eab308", P: "#a855f7", Cl: "#10b981", Br: "#b45309",
-      I: "#7c3aed", Xe: "#06b6d4", Be: "#84cc16", Si: "#94a3b8", Na: "#60a5fa"
+      B: "#f97316", S: "#eab308", P: "#a855f7", Cl: "#6f9e8c", Br: "#b45309",
+      I: "#7c3aed", Xe: "#6c8eb5", Be: "#84cc16", Si: "#94a3b8", Na: "#60a5fa"
     };
     const MOL_RAD = { H: 11, C: 17, N: 16, O: 16, F: 14, B: 16, S: 20, P: 20, Cl: 17, Br: 19, I: 21, Xe: 22, Be: 17, Si: 20, Na: 20 };
     const CPK_RAD = { H: 22, C: 32, N: 30, O: 29, F: 26, B: 30, S: 35, P: 35, Cl: 32, Br: 35, I: 38, Xe: 40, Be: 30, Si: 35, Na: 36 };
@@ -1712,7 +1712,7 @@ const I18N = {
           const { a, b, ord } = it;
           const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
           const nx = (-dy / len) * 5, ny = (dx / len) * 5;
-          ctx.strokeStyle = style === "wire" ? "#38bdf8" : "#94a3b8";
+          ctx.strokeStyle = style === "wire" ? "#7fa3cc" : "#94a3b8";
           ctx.lineWidth = ord === 3 ? 2.1 : ord === 2 ? 2.6 : (style === "wire" ? 2 : 4.2);
           ctx.lineCap = "round";
           const offsets = ord === 3 ? [-1, 0, 1] : ord === 2 ? [-0.65, 0.65] : [0];
@@ -1892,8 +1892,8 @@ const I18N = {
         lps: res.lpPos
       };
       if (typeof MOL_COLORS !== "undefined") {
-        if (!MOL_COLORS[c]) MOL_COLORS[c] = "#38bdf8";
-        if (!MOL_COLORS[x]) MOL_COLORS[x] = "#fbbf24";
+        if (!MOL_COLORS[c]) MOL_COLORS[c] = "#7fa3cc";
+        if (!MOL_COLORS[x]) MOL_COLORS[x] = "#c49a5c";
       }
       populateVseprList();
       const sel = document.getElementById("vseprSelect");
@@ -1960,7 +1960,7 @@ const I18N = {
       ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(1), py(1)); ctx.stroke();
       ctx.setLineDash([]);
       // VLE curve
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
+      ctx.strokeStyle = "#7fa3cc"; ctx.lineWidth = 2.5; ctx.beginPath();
       for (let i = 0; i <= 100; i++) { const x = i / 100; if (i === 0) ctx.moveTo(px(x), py(yEq(x))); else ctx.lineTo(px(x), py(yEq(x))); }
       ctx.stroke();
       // Operating lines
@@ -2105,12 +2105,12 @@ const I18N = {
       ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 3; ctx.beginPath();
       ctx.moveTo(px(0), py(Thin)); ctx.lineTo(px(1), py(Thout)); ctx.stroke();
       // Cold stream (counter-current: right -> left)
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.strokeStyle = "#7fa3cc"; ctx.lineWidth = 3; ctx.beginPath();
       ctx.moveTo(px(0), py(Tcout)); ctx.lineTo(px(1), py(Tcin)); ctx.stroke();
       ctx.fillStyle = "#ef4444"; ctx.font = "bold 11px system-ui"; ctx.fillText(`Hot In ${Thin}°C`, px(0) + 4, py(Thin) - 8);
       ctx.fillStyle = "#ef4444"; ctx.fillText(`Hot Out ${Thout}°C`, px(1) - 82, py(Thout) - 8);
-      ctx.fillStyle = "#38bdf8"; ctx.fillText(`Cold Out ${Tcout}°C`, px(0) + 4, py(Tcout) + 15);
-      ctx.fillStyle = "#38bdf8"; ctx.fillText(`Cold In ${Tcin}°C`, px(1) - 78, py(Tcin) + 15);
+      ctx.fillStyle = "#7fa3cc"; ctx.fillText(`Cold Out ${Tcout}°C`, px(0) + 4, py(Tcout) + 15);
+      ctx.fillStyle = "#7fa3cc"; ctx.fillText(`Cold In ${Tcin}°C`, px(1) - 78, py(Tcin) + 15);
     }
     ["hxThin","hxThout","hxTcin","hxTcout","hxQ","hxU","pfD","pfV","pfRho","pfMu","pfL"].forEach(id => {
       const el = document.getElementById(id); if (el) el.addEventListener("input", drawHxFlow);
@@ -2119,23 +2119,23 @@ const I18N = {
     // ---------- 24. IR & 1H-NMR SPECTRAL ANALYZER ----------
     const IR_RULES = [
       { lo: 3200, hi: 3600, name: "O–H / N–H stretch (Alcohol, Phenol, Amine)", color: "#22c55e" },
-      { lo: 2850, hi: 3000, name: "C–H alkane stretch (sp³)", color: "#38bdf8" },
+      { lo: 2850, hi: 3000, name: "C–H alkane stretch (sp³)", color: "#7fa3cc" },
       { lo: 3000, hi: 3100, name: "C–H alkene / aromatic stretch (sp²)", color: "#818cf8" },
-      { lo: 2500, hi: 3300, name: "O–H broad (Carboxylic acid, if very broad)", color: "#10b981" },
+      { lo: 2500, hi: 3300, name: "O–H broad (Carboxylic acid, if very broad)", color: "#6f9e8c" },
       { lo: 2100, hi: 2260, name: "C≡C / C≡N triple bond stretch", color: "#f43f5e" },
       { lo: 1680, hi: 1760, name: "C=O carbonyl (Ketone, Aldehyde, Ester, Acid)", color: "#f59e0b" },
       { lo: 1600, hi: 1680, name: "C=C alkene / aromatic ring", color: "#a855f7" },
       { lo: 1450, hi: 1600, name: "Aromatic C=C ring bending", color: "#c084fc" },
-      { lo: 1000, hi: 1300, name: "C–O stretch (Alcohol, Ether, Ester)", color: "#06b6d4" },
+      { lo: 1000, hi: 1300, name: "C–O stretch (Alcohol, Ether, Ester)", color: "#6c8eb5" },
       { lo: 600,  hi: 850,  name: "C–Cl / C–Br or aromatic out-of-plane bend", color: "#94a3b8" }
     ];
     const NMR_RULES = [
       { lo: 10.0, hi: 12.5, name: "Carboxylic Acid (–COOH)", color: "#ef4444" },
       { lo: 9.0,  hi: 10.2, name: "Aldehyde (–CHO)", color: "#f59e0b" },
       { lo: 6.5,  hi: 8.5,  name: "Aromatic ring (Ar–H)", color: "#a855f7" },
-      { lo: 4.5,  hi: 6.5,  name: "Alkene (C=C–H)", color: "#38bdf8" },
+      { lo: 4.5,  hi: 6.5,  name: "Alkene (C=C–H)", color: "#7fa3cc" },
       { lo: 3.3,  hi: 4.5,  name: "Protons next to O / Halogen (–OCH₃, –CH₂Cl)", color: "#22c55e" },
-      { lo: 2.0,  hi: 2.8,  name: "Alpha to C=O / Benzylic (–CH₂–C=O, Ar–CH₃)", color: "#06b6d4" },
+      { lo: 2.0,  hi: 2.8,  name: "Alpha to C=O / Benzylic (–CH₂–C=O, Ar–CH₃)", color: "#6c8eb5" },
       { lo: 0.7,  hi: 1.8,  name: "Aliphatic alkane (–CH₃, –CH₂–)", color: "#94a3b8" }
     ];
     function drawIrNmr() {
@@ -2153,7 +2153,7 @@ const I18N = {
         hits.push({ peak: p, matches: match });
       });
       outEl.innerHTML = hits.length
-        ? hits.map(h => `<div style="margin-bottom:6px;padding:6px 8px;border-radius:6px;background:rgba(15,23,42,0.65);border-left:3px solid ${h.matches[0]?.color || "#64748b"}"><strong>${h.peak} ${mode === "ir" ? "cm⁻¹" : "ppm"}</strong> → ${h.matches.length ? h.matches.map(m => m.name).join(" / ") : "No standard rule match"}</div>`).join("")
+        ? hits.map(h => `<div style="margin-bottom:6px;padding:6px 8px;border-radius:6px;background:rgba(108,142,181,0.14);border-left:3px solid ${h.matches[0]?.color || "#64748b"}"><strong>${h.peak} ${mode === "ir" ? "cm⁻¹" : "ppm"}</strong> → ${h.matches.length ? h.matches.map(m => m.name).join(" / ") : "No standard rule match"}</div>`).join("")
         : '<span class="hint">Enter peak numbers above.</span>';
 
       const { ctx, w, h } = setupCanvas(cv);
@@ -2164,7 +2164,7 @@ const I18N = {
       ctx.strokeStyle = "rgba(148,163,184,0.2)"; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(pad, h - pad); ctx.lineTo(w - pad, h - pad); ctx.stroke();
       const steps = 400;
-      ctx.strokeStyle = mode === "ir" ? "#38bdf8" : "#22c55e"; ctx.lineWidth = 2.2; ctx.beginPath();
+      ctx.strokeStyle = mode === "ir" ? "#7fa3cc" : "#22c55e"; ctx.lineWidth = 2.2; ctx.beginPath();
       for (let i = 0; i <= steps; i++) {
         const x = xMin + (xMax - xMin) * (i / steps);
         let intensity = 0;
@@ -2291,7 +2291,7 @@ const I18N = {
         ctx.fillText(Math.round(Vmax * i / 4), 8, y + 4);
       }
       // Uninhibited
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
+      ctx.strokeStyle = "#7fa3cc"; ctx.lineWidth = 2.5; ctx.beginPath();
       for (let i = 0; i <= 100; i++) {
         const s = (sMax * i) / 100, v = (Vmax * s) / (Km + s);
         if (i === 0) ctx.moveTo(px(s), py(v)); else ctx.lineTo(px(s), py(v));
@@ -2353,7 +2353,7 @@ const I18N = {
       const px = tt => pad + ((tt - tMin) / (tMax - tMin)) * pw;
       const py = pp => h - pad - ((Math.log10(Math.max(pp, 1e-5)) - logMin) / (logMax - logMin)) * ph;
       // Vaporization curve
-      ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.6; ctx.beginPath();
+      ctx.strokeStyle = "#7fa3cc"; ctx.lineWidth = 2.6; ctx.beginPath();
       for (let i = 0; i <= 80; i++) {
         const tt = d.Tt + (d.Tc - d.Tt) * (i / 80);
         if (i === 0) ctx.moveTo(px(tt), py(pVap(tt))); else ctx.lineTo(px(tt), py(pVap(tt)));
@@ -2375,7 +2375,7 @@ const I18N = {
       // Triple & Critical markers
       ctx.fillStyle = "#e2e8f0"; ctx.beginPath(); ctx.arc(px(d.Tt), py(d.Pt), 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillText("TP", px(d.Tt) + 6, py(d.Pt) + 12);
-      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(px(d.Tc), py(d.Pc), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#7fa3cc"; ctx.beginPath(); ctx.arc(px(d.Tc), py(d.Pc), 5, 0, Math.PI * 2); ctx.fill();
       ctx.fillText("CP", px(d.Tc) + 6, py(d.Pc) - 6);
       // User live state
       ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(px(T), py(P), 7, 0, Math.PI * 2); ctx.fill();
@@ -3741,7 +3741,7 @@ const I18N = {
           const ys = specCsvTrace.map(p => p[1]);
           const yLo = Math.min(...ys), yHi = Math.max(...ys) || 1;
           ctx.save();
-          ctx.strokeStyle = "#10b981";
+          ctx.strokeStyle = "#6f9e8c";
           ctx.lineWidth = 1.8;
           ctx.beginPath();
           specCsvTrace.forEach((pt, idx) => {
@@ -4035,7 +4035,7 @@ const I18N = {
     const CD_EXACT = { C: 12.0, H: 1.0078, N: 14.0031, O: 15.9949, S: 31.9721, F: 18.9984, Cl: 34.9689, Br: 78.9183, P: 30.9738 };
     const CD_VAL = { C: 4, N: 3, O: 2, S: 2, F: 1, Cl: 1, Br: 1, P: 3 };
     const CD_LOGP = { C: 0.45, H: 0.0, N: -0.75, O: -0.95, S: 0.35, F: 0.14, Cl: 0.72, Br: 0.90, P: 0.25 };
-    const CD_COL = { C: "#e2e8f0", N: "#60a5fa", O: "#f87171", S: "#facc15", F: "#4ade80", Cl: "#22c55e", Br: "#fb923c", P: "#c084fc" };
+    const CD_COL = { C: "#e2e8f0", N: "#60a5fa", O: "#f87171", S: "#facc15", F: "#76a68d", Cl: "#22c55e", Br: "#fb923c", P: "#c084fc" };
 
     let cdNodes = [], cdBonds = [], cdHistory = [];
     let cdTool = "bond1", cdAtom = "C", cdDragNode = null, cdStartNode = null, cdMouse = { x: 0, y: 0 };
@@ -4165,7 +4165,7 @@ const I18N = {
         <div style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(108,142,181,0.10);">
           <strong>Exact Mass:</strong> ${exact.toFixed(4)} Da | <strong>Atoms:</strong> ${cdNodes.length} heavy + ${counts.H} H<br/>
           <strong>HBD / HBA:</strong> ${hbd} / ${hba} | <strong>Rotatable Bonds (est.):</strong> ${rot}<br/>
-          <strong>Lipinski Rule of 5:</strong> <span style="font-weight:700;color:${ro5Viol === 0 ? "#4ade80" : "#fbbf24"};">${ro5Viol === 0 ? "PASS ✓" : ro5Viol + " Violation(s)"}</span>
+          <strong>Lipinski Rule of 5:</strong> <span style="font-weight:700;color:${ro5Viol === 0 ? "#76a68d" : "#c49a5c"};">${ro5Viol === 0 ? "PASS ✓" : ro5Viol + " Violation(s)"}</span>
         </div>` : '<span class="hint">Click canvas or choose a template to compute live molecular descriptors.</span>';
     }
     function drawChemDraw() {
@@ -4391,8 +4391,8 @@ const I18N = {
         row("<strong>Output (kg/h)</strong>", res.map(r => `${r.prodKgH.toFixed(2)}`)),
         row("<strong>Space-Time Yield</strong>", res.map(r => `${r.sty.toFixed(3)} kg/L·h`)),
         row("<strong>Energy Cost ($/kg)</strong>", res.map(r => `$${r.ePerKg.toFixed(3)}`)),
-        row("<strong>Net Profit ($/h)</strong>", res.map(r => `<strong style="color:${r.profit>0?"#4ade80":"#f87171"}">$${r.profit.toFixed(2)}</strong>`)),
-        row("<strong>Safety Limit</strong>", res.map(r => r.safe ? `<span style="color:#4ade80;">✓ Safe</span>` : `<span style="color:#f87171;">⚠ Exceeds Tmax</span>`))
+        row("<strong>Net Profit ($/h)</strong>", res.map(r => `<strong style="color:${r.profit>0?"#76a68d":"#f87171"}">$${r.profit.toFixed(2)}</strong>`)),
+        row("<strong>Safety Limit</strong>", res.map(r => r.safe ? `<span style="color:#76a68d;">✓ Safe</span>` : `<span style="color:#f87171;">⚠ Exceeds Tmax</span>`))
       ].join("");
       tb.querySelectorAll("[data-oi]").forEach(el => {
         el.addEventListener("change", () => {
@@ -4441,7 +4441,7 @@ const I18N = {
       ctx.fillStyle = "#6c8eb5"; ctx.fillText("— PFR Profit ($/h)", padL + 8, 16);
       ctx.fillStyle = "#d97706"; ctx.fillText("-- CSTR Profit ($/h)", padL + 150, 16);
 
-      const labels = ["A", "B", "C"], cols = ["#94a3b8", "#f59e0b", "#4ade80"];
+      const labels = ["A", "B", "C"], cols = ["#94a3b8", "#f59e0b", "#76a68d"];
       optScenarios.forEach((s, i) => {
         const r = evalScenario(s);
         const cx = tx(s.X), cy = ty(r.profit);
