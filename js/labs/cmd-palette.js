@@ -90,7 +90,7 @@
     style.textContent = `
       #saCmdOverlay {
         position: fixed; inset: 0; z-index: 99999;
-        background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(5px);
+        background: rgba(2, 6, 23, 0.62); backdrop-filter: none;
         display: none; align-items: flex-start; justify-content: center;
         padding: 10vh 14px 14px;
       }
