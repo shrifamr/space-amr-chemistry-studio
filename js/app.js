@@ -1673,8 +1673,8 @@ const I18N = {
       const leg = document.getElementById("vseprLegend");
       if (leg) {
         const uniq = [...new Set(mol.atoms.map(a => a.el))];
-        leg.innerHTML = uniq.map(el => `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(15,23,42,0.7);border:1px solid var(--border);"><i style="width:9px;height:9px;border-radius:50%;background:${MOL_COLORS[el]||"#60a5fa"};display:inline-block;"></i>${el}</span>`).join("") +
-          (vseprShowLp && mol.lps.length ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.4);color:#67e8f9;">● Lone Pair (${mol.lps.length})</span>` : "");
+        leg.innerHTML = uniq.map(el => `<span class="vsepr-pill"><i style="width:9px;height:9px;border-radius:50%;background:${MOL_COLORS[el]||"#60a5fa"};display:inline-block;"></i>${el}</span>`).join("") +
+          (vseprShowLp && mol.lps.length ? `<span class="vsepr-lp-pill">● Lone Pair (${mol.lps.length})</span>` : "");
       }
 
       const { ctx, w, h } = setupCanvas(cv);

@@ -14,3 +14,6 @@ jobs:
       - run: node tests/math_pro_test.js
       - run: node tests/process_thermo_test.js
       - run: node tests/safety_reports_test.js
+      - run: node tests/ptable_pro_test.js
+        node tests/cmd_palette_test.js
+        node tests/elements_118_test.js

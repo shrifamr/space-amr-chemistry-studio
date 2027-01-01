@@ -1074,3 +1074,36 @@ body.light-theme .pt-detail {
   word-break: normal !important;
   overflow-wrap: normal !important;
 }
+
+
+/* High-contrast VSEPR element & lone-pair legend pills (Dark + Light Mode) */
+#vseprLegend .vsepr-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.01em;
+  background: rgba(15, 23, 42, 0.85); color: #f8fafc;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+}
+#vseprLegend .vsepr-pill i {
+  width: 10px; height: 10px; border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.35);
+}
+#vseprLegend .vsepr-lp-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700;
+  background: rgba(34, 211, 238, 0.14); color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+}
+body.light-theme #vseprLegend .vsepr-pill {
+  background: #ffffff !important; color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.22) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+body.light-theme #vseprLegend .vsepr-pill i {
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
+}
+body.light-theme #vseprLegend .vsepr-lp-pill {
+  background: #e0f2fe !important; color: #0369a1 !important;
+  border: 1px solid rgba(3, 105, 161, 0.35) !important;
+}

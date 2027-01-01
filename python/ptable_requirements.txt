@@ -1,0 +1,9 @@
+# Space Amr — Periodic Table Python Ecosystem Requirements
+mendeleev>=0.16.0
+periodictable>=1.6.1
+pymatgen>=2023.10.0
+ase>=3.22.1
+chempy>=0.8.3
+rdkit>=2023.9.1
+elements>=0.1.0
+chemicals>=1.2.0

@@ -6,7 +6,7 @@
   if (!badge) {
     badge = document.createElement('div');
     badge.id = 'saPlotBadge';
-    badge.style.cssText = 'position:fixed;pointer-events:none;z-index:9999;display:none;padding:4px 8px;border-radius:7px;font:11px ui-monospace,monospace;background:rgba(15,23,42,0.92);color:#e2e8f0;border:1px solid rgba(96,165,250,0.45);box-shadow:0 4px 14px rgba(0,0,0,0.35);';
+    badge.style.cssText = 'position:fixed;pointer-events:none;z-index:9999;display:none;padding:4px 8px;border-radius:7px;color:#f8fafc;font:11px ui-monospace,monospace;background:rgba(15,23,42,0.92);color:#e2e8f0;border:1px solid rgba(96,165,250,0.45);box-shadow:0 4px 14px rgba(0,0,0,0.35);';
     document.body.appendChild(badge);
   }
   document.querySelectorAll('canvas').forEach(cv => {
