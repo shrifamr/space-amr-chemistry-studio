@@ -1,5 +1,8 @@
-// Space Amr — Interactive Real Chemical Molecules Background (Mouse Pull + Labels + Dynamic Bonds + Ripples)
+// Space Amr — Smooth Interactive Chemical Molecules Background
 (function initChemBg() {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
   const old = document.getElementById('chemBgCanvas');
   if (old) old.remove();
   const oldStyle = document.getElementById('chemBgStyle');
@@ -25,6 +28,7 @@
       box-shadow: none !important;
       border-radius: 0 !important;
       background: transparent !important;
+      contain: strict;
     }
     body:not(.light-theme) header,
     body:not(.light-theme) .card,
@@ -32,9 +36,9 @@
     body:not(.light-theme) .omni-bar,
     body:not(.light-theme) .sidebar-rail,
     body:not(.light-theme) .sidebar {
-      background: rgba(12, 14, 22, 0.80) !important;
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
+      background: rgba(12, 14, 22, 0.88) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
     }
     body.light-theme header,
     body.light-theme .card,
@@ -42,47 +46,54 @@
     body.light-theme .omni-bar,
     body.light-theme .sidebar-rail,
     body.light-theme .sidebar {
-      background: rgba(255, 255, 255, 0.78) !important;
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
     }
     header, .omni-box, .omni-bar, .app-shell, .layout, .sidebar-rail, main, .main-stage, .panel {
       position: relative;
       z-index: 1;
     }
+    @media (max-width: 900px) {
+      header, .card, .omni-box, .omni-bar, .sidebar-rail, .sidebar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    }
   `;
   document.head.appendChild(style);
 
-  const ctx = cv.getContext('2d');
+  const ctx = cv.getContext('2d', { alpha: true, desynchronized: true });
   let w = 0, h = 0, dpr = 1;
   const mouse = { x: -9999, y: -9999, active: false };
   const ripples = [];
+  let resizeTimer = null;
 
   function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    w = window.innerWidth; h = window.innerHeight;
-    cv.width = w * dpr; cv.height = h * dpr;
+    const isSmall = window.innerWidth < 768;
+    dpr = Math.min(isSmall ? 1 : 1.5, window.devicePixelRatio || 1);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    cv.width = Math.max(1, Math.floor(w * dpr));
+    cv.height = Math.max(1, Math.floor(h * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  }, { passive: true });
 
   const UI_BLOCK = 'button, a, input, select, textarea, label, table, pre, code, canvas, .card, .nav-btn, .pt-cell, .sidebar, .sidebar-rail, header, .omni-bar, .omni-box, #ptProToolbar, #ptDetail, #saCmdBox, [role="button"], [role="dialog"]';
   const isOverUI = target => target && target.closest && !!target.closest(UI_BLOCK);
 
   window.addEventListener('mousemove', e => {
-    if (isOverUI(e.target)) {
-      mouse.active = false;
-      return;
-    }
+    if (isOverUI(e.target)) { mouse.active = false; return; }
     mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
   }, { passive: true });
   window.addEventListener('mouseleave', () => { mouse.active = false; }, { passive: true });
   window.addEventListener('touchmove', e => {
-    if (isOverUI(e.target)) {
-      mouse.active = false;
-      return;
-    }
+    if (isOverUI(e.target)) { mouse.active = false; return; }
     if (e.touches && e.touches[0]) {
       mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; mouse.active = true;
     }
@@ -91,51 +102,53 @@
 
   window.addEventListener('mousedown', e => {
     if (e.target && e.target.closest('button, input, select, textarea, a, canvas, .pt-cell, .card')) return;
-    ripples.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.78 });
-    items.forEach(it => {
+    if (ripples.length < 6) ripples.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.72 });
+    const r2Max = 240 * 240;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
       const dx = it.x - e.clientX, dy = it.y - e.clientY;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 1 && dist < 240) {
-        const push = (1 - dist / 240) * 2.5;
+      const d2 = dx * dx + dy * dy;
+      if (d2 > 1 && d2 < r2Max) {
+        const dist = Math.sqrt(d2);
+        const push = (1 - dist / 240) * 2.4;
         it.vx += (dx / dist) * push;
         it.vy += (dy / dist) * push;
-        it.vang += (Math.random() - 0.5) * 0.04;
+        it.vang += (Math.random() - 0.5) * 0.035;
       }
-    });
+    }
   }, { passive: true });
 
-  // 12 Real Chemical Compounds with authentic skeletal geometry
   const MOLECULES = [
-    { kind: 'benzene',  formula: 'C₆H₆',     name: 'Benzene' },
-    { kind: 'water',    formula: 'H₂O',      name: 'Water' },
-    { kind: 'co2',      formula: 'CO₂',      name: 'Carbon Dioxide' },
-    { kind: 'methane',  formula: 'CH₄',      name: 'Methane' },
-    { kind: 'ethanol',  formula: 'C₂H₅OH',   name: 'Ethanol' },
-    { kind: 'ammonia',  formula: 'NH₃',      name: 'Ammonia' },
-    { kind: 'toluene',  formula: 'C₇H₈',     name: 'Toluene' },
-    { kind: 'acetone',  formula: 'C₃H₆O',    name: 'Acetone' },
-    { kind: 'o2',       formula: 'O₂',       name: 'Oxygen' },
-    { kind: 'cyclohex', formula: 'C₆H₁₂',    name: 'Cyclohexane' },
-    { kind: 'phenol',   formula: 'C₆H₅OH',   name: 'Phenol' },
-    { kind: 'benzene',  formula: 'C₆H₆',     name: 'Benzene' }
+    { kind: 'benzene',  formula: 'C₆H₆',   name: 'Benzene' },
+    { kind: 'water',    formula: 'H₂O',    name: 'Water' },
+    { kind: 'co2',      formula: 'CO₂',    name: 'Carbon Dioxide' },
+    { kind: 'methane',  formula: 'CH₄',    name: 'Methane' },
+    { kind: 'ethanol',  formula: 'C₂H₅OH', name: 'Ethanol' },
+    { kind: 'ammonia',  formula: 'NH₃',    name: 'Ammonia' },
+    { kind: 'toluene',  formula: 'C₇H₈',   name: 'Toluene' },
+    { kind: 'acetone',  formula: 'C₃H₆O',  name: 'Acetone' },
+    { kind: 'o2',       formula: 'O₂',     name: 'Oxygen' },
+    { kind: 'cyclohex', formula: 'C₆H₁₂',  name: 'Cyclohexane' },
+    { kind: 'phenol',   formula: 'C₆H₅OH', name: 'Phenol' }
   ];
 
   const LIGHT_COLORS = ['rgba(37,99,235,', 'rgba(109,40,217,', 'rgba(14,116,144,'];
   const DARK_COLORS  = ['rgba(96,165,250,', 'rgba(167,139,250,', 'rgba(56,189,248,'];
 
-  const items = Array.from({ length: 24 }, (_, i) => {
+  const count = window.innerWidth < 768 ? 10 : 16;
+  const items = Array.from({ length: count }, (_, i) => {
     const mol = MOLECULES[i % MOLECULES.length];
-    const bvx = (Math.random() - 0.5) * 0.32;
-    const bvy = -0.12 - Math.random() * 0.22;
+    const bvx = (Math.random() - 0.5) * 0.30;
+    const bvy = -0.12 - Math.random() * 0.20;
     return {
       mol,
       colorIdx: i % 3,
       x: Math.random() * (w || 1280),
       y: Math.random() * (h || 800),
       vx: bvx, vy: bvy, bvx, bvy,
-      r: 22 + Math.random() * 24,
+      r: 22 + Math.random() * 22,
       ang: Math.random() * Math.PI * 2,
-      vang: (Math.random() - 0.5) * 0.0038,
+      vang: (Math.random() - 0.5) * 0.0032,
       aBase: Math.random(),
       near: 0
     };
@@ -173,7 +186,7 @@
       ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(r * 1.52, 0); ctx.stroke();
       dot(r * 1.52, 0, k === 'phenol' ? 5.2 : 3.8);
     } else if (k === 'water') {
-      const d = r * 0.78, a = 0.91; // ~104.5° bond angle
+      const d = r * 0.78, a = 0.91;
       ctx.beginPath();
       ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d);
       ctx.moveTo(0, 0); ctx.lineTo(Math.cos(-a) * d, Math.sin(-a) * d);
@@ -230,21 +243,29 @@
     }
   }
 
-  function drawFrame() {
+  let lastFrame = 0;
+  const FRAME_MS = 1000 / 30;
+  const PULL_R = 220, PULL_R2 = PULL_R * PULL_R;
+  const BOND_R = 165, BOND_R2 = BOND_R * BOND_R;
+
+  function drawFrame(now) {
+    requestAnimationFrame(drawFrame);
+    if (document.hidden || now - lastFrame < FRAME_MS) return;
+    lastFrame = now - ((now - lastFrame) % FRAME_MS);
+
     const isLight = document.body.classList.contains('light-theme');
     const palette = isLight ? LIGHT_COLORS : DARK_COLORS;
     ctx.clearRect(0, 0, w, h);
     ctx.lineCap = 'round';
 
-    const PULL_R = 220;
-    const BOND_R = 165;
-
-    items.forEach(it => {
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
       it.near = 0;
       if (mouse.active) {
         const dx = mouse.x - it.x, dy = mouse.y - it.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < PULL_R) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 < PULL_R2) {
+          const dist = Math.sqrt(d2) || 1;
           it.near = 1 - dist / PULL_R;
           if (dist > 28) {
             const pull = it.near * 0.085;
@@ -262,9 +283,8 @@
       if (it.y < -it.r * 2) { it.y = h + it.r * 1.6; it.x = Math.random() * w; }
       if (it.x < -it.r * 2) { it.x = w + it.r; }
       if (it.x > w + it.r * 2) { it.x = -it.r; }
-    });
+    }
 
-    // Dynamic bond lines
     ctx.lineWidth = isLight ? 1.25 : 1.15;
     for (let i = 0; i < items.length; i++) {
       const a = items[i];
@@ -275,8 +295,10 @@
       }
       for (let j = i + 1; j < items.length; j++) {
         const b = items[j];
-        const d = Math.hypot(b.x - a.x, b.y - a.y);
-        if (d < BOND_R) {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < BOND_R2) {
+          const d = Math.sqrt(d2);
           const ba = (1 - d / BOND_R) * (isLight ? 0.14 : 0.20);
           ctx.strokeStyle = `${palette[a.colorIdx]}${ba.toFixed(3)})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
@@ -284,31 +306,18 @@
       }
     }
 
-    // Click reaction ripples
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
-      rp.r += 4.2; rp.a -= 0.018;
-      if (rp.a <= 0) { ripples.splice(i, 1); continue; }
-      ctx.save();
+      rp.r += 4.2; rp.a -= 0.022;
+      if (rp.a <= 0) { ripples[i] = ripples[ripples.length - 1]; ripples.pop(); continue; }
       ctx.strokeStyle = `${palette[2]}${rp.a.toFixed(3)})`;
       ctx.lineWidth = 2.0;
       ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
     }
 
-    // Cursor energy halo
-    if (mouse.active) {
-      ctx.save();
-      const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 85);
-      grad.addColorStop(0, isLight ? 'rgba(37,99,235,0.10)' : 'rgba(96,165,250,0.16)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 85, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    }
-
-    // Draw real molecules + dynamic formula/name label when pulled!
-    items.forEach(it => {
+    ctx.textAlign = 'center';
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
       const baseA = isLight ? (0.22 + it.aBase * 0.13) : (0.18 + it.aBase * 0.12);
       const alpha = Math.min(0.85, baseA + it.near * 0.42);
       const col = palette[it.colorIdx];
@@ -319,27 +328,17 @@
       ctx.lineWidth = (isLight ? 2.0 : 1.75) + it.near * 0.6;
       ctx.strokeStyle = `${col}${alpha.toFixed(3)})`;
       ctx.fillStyle = `${col}${(alpha * 0.85).toFixed(3)})`;
-      if (!isLight) {
-        ctx.shadowColor = `${col}${Math.min(0.9, 0.45 + it.near * 0.45).toFixed(2)})`;
-        ctx.shadowBlur = 10 + it.near * 8;
-      }
       drawMolecule(it);
       ctx.restore();
 
-      // Always show faint formula; light up full name + formula when pulled by cursor!
       const lblA = Math.min(0.95, (isLight ? 0.24 : 0.22) + it.near * 0.68);
-      ctx.save();
       ctx.font = `${it.near > 0.25 ? '700' : '600'} ${it.near > 0.25 ? 12.5 : 10.5}px system-ui, sans-serif`;
-      ctx.textAlign = 'center';
       ctx.fillStyle = isLight
         ? `rgba(15, 23, 42, ${lblA.toFixed(3)})`
         : `rgba(226, 232, 240, ${lblA.toFixed(3)})`;
       const txt = it.near > 0.22 ? `${it.mol.formula} · ${it.mol.name}` : it.mol.formula;
       ctx.fillText(txt, it.x, it.y + it.r + 16);
-      ctx.restore();
-    });
-
-    requestAnimationFrame(drawFrame);
+    }
   }
 
   requestAnimationFrame(drawFrame);
