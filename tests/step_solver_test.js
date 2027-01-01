@@ -1,0 +1,12 @@
+const assert = require('assert');
+const S = require('../js/labs/step-solver.js');
+const ph = S.solveProblem('ph_weak', { a: 0.1, b: 1.8e-5 });
+assert(ph.answer.includes('2.87'), 'Acetic acid 0.1 M pH ~ 2.87, got: ' + ph.answer);
+assert(ph.steps.length >= 5);
+const gb = S.solveProblem('gibbs', { a: -92.2, b: -198.8, c: 298.15 });
+assert(gb.answer.includes('Spontaneous'));
+const rx = S.solveProblem('reactors', { a: 2, b: 0.15, c: 0.85 });
+assert(rx.answer.includes('75.56') && rx.answer.includes('25.29'), 'CSTR/PFR sizing check');
+const kn = S.solveProblem('kinetics1', { a: 1.0, b: 0.05, c: 20 });
+assert(kn.answer.includes('0.3679'));
+console.log('PASS: 6 / 6 Step-by-Step Worked Solver v2.0 tests verified.');

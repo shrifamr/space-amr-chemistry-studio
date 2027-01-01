@@ -1,6 +1,6 @@
 # Space Amr — Open-Source Chemistry & Process Engineering Workbench
 
-[![CI](https://img.shields.io/badge/CI-9%2F9%20Suites%20Passing-22c55e)](.github/workflows/ci.yml)
+[![CI](https://img.shields.io/badge/CI-16%2F16%20Suites%20Passing-22c55e)](.github/workflows/ci.yml)
 [![Labs](https://img.shields.io/badge/Interactive%20Labs-32-3b82f6)](index.html)
 [![Elements](https://img.shields.io/badge/Periodic%20Table-118%20EN%2FAR-8b5cf6)](data/elements_118.json)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -12,7 +12,7 @@ Offline-first, zero-backend Progressive Web App (`PWA`) featuring **32 live inte
 
 ---
 
-## Key Features (`v1.1`)
+## Key Features (`v2.5.0`)
 - **32 Interactive Chemistry & Engineering Labs:** Petroleum, Antoine/VLE, Kinetics, CSTR/PFR, Thermodynamics, Titration, Real Gas, Speciation, Electrochemistry, Spectroscopy, Organic, Solubility, Quantum, Maxwell, Equation Balancer, **VSEPR 3D**, McCabe–Thiele, Reaction Pathway, HX & Pipe Flow (IAPWS-97 Steam Table + Haaland/Colebrook–White), FT-IR / ¹H-NMR, Enzyme Kinetics, Phase Diagram, Polymer/Crystal, GHS Bench Safety, Lab Notebook, Curve Fitting (`OriginLab`-style), 2D Structure & SMILES (`ChemDraw`-style), and Scenario Optimizer (`Aspen`-style).
 - **Periodic Table Encyclopedia Pro v2 (`js/labs/ptable-pro.js` + `ptable-v12.js`):**
   - Individual bilingual records (`data/elements_118.json`) for all **118 elements** (English + Arabic names, shells, phase at 298.15 K, radioactivity, PubChem links).
@@ -31,8 +31,14 @@ Offline-first, zero-backend Progressive Web App (`PWA`) featuring **32 live inte
 
 ---
 
+## v2.0 / v2.1 Pro Suite (`#saV2Dock`)
+- **`🏭 Flowsheet EOS` (`js/labs/flowsheet-v2.js`):** Connected 5-stream plant balance (`Feed → Pump → HX → CSTR → Flash`) with real **Peng–Robinson cubic EOS** compressibility solver and CSV export.
+- **`🐍 Python WASM` (`js/labs/pyodide-lab.js`):** Lazy-loaded Pyodide in-browser Python runtime (`0 KB` startup cost) with 5 chemistry starter scripts.
+- **`🧮 Step Solver` (`js/labs/step-solver.js`):** Complete numbered worked derivations for weak acid pH, Gibbs/K, 1st-order kinetics, HX LMTD/Area, and CSTR vs PFR sizing.
+- **`💾 Save / Load Workspace` (`js/labs/v2-polish.js`):** Portable JSON session backup/restore + crisp Light Mode styling for all v2.0 modals.
+
 ## Verification & Local Run
-Run all **9 automated Node.js CI test suites** and verify the 118-element database in one command:
+Run all **16 automated Node.js CI test suites** and verify the 118-element database in one command:
 ```bash
 python3 scripts/build_single_file.py
 ```
@@ -44,7 +50,7 @@ python3 python/ptable_ecosystem.py
 ```
 
 ## Offline Cache
-Service Worker cache version: **`space-amr-v23`** (`sw.js`).  
+Service Worker cache version: **`space-amr-v29`** (`sw.js`).  
 After updating locally, press **`Ctrl + Shift + R`** to refresh cached assets.
 
 ## License

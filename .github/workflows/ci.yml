@@ -17,3 +17,10 @@ jobs:
       - run: node tests/ptable_pro_test.js
         node tests/cmd_palette_test.js
         node tests/elements_118_test.js
+        node tests/flowsheet_v2_test.js
+        node tests/step_solver_test.js
+        node tests/pyodide_lab_test.js
+        node tests/workspace_v21_test.js
+        node tests/stoich_engine_test.js
+        node tests/lab_prep_test.js
+        node tests/pwa_audit_test.js

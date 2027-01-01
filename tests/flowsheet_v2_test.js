@@ -1,0 +1,11 @@
+const assert = require('assert');
+const F = require('../js/labs/flowsheet-v2.js');
+const z = F.solvePengRobinsonZ(300, 1e5, 369.83, 42.48e5, 0.1523);
+assert(z.Z_vap > 0.9 && z.Z_vap < 1.05, 'Propane vapor Z at 1 bar ~ 0.98');
+const res = F.simulatePlant({ fluid: 'propane', F: 10, T0: 300, P0: 1, dP: 5, Q_hx: 60, X: 0.72, dHrxn: -35 });
+assert.strictEqual(res.streams.length, 5);
+assert(res.streams[1].P > res.streams[0].P, 'Pump must raise pressure');
+assert(res.streams[2].T > res.streams[1].T, 'Positive Q_hx must raise temperature');
+assert(res.F_prod > 7 && res.F_prod < 7.3);
+assert(F.renderFlowsheetSVG(res).includes('<svg'));
+console.log('PASS: 6 / 6 Flowsheet & Peng-Robinson EOS v2.0 tests verified.');

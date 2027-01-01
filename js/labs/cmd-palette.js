@@ -57,6 +57,15 @@
       }
     });
 
+    // 3b. v2.0–v2.3 Pro Suite Tools
+    [
+      { id: 'pro:flowsheet', icon: '🏭', title: 'Process Flowsheet & Peng–Robinson EOS', sub: 'Feed → Pump → HX → CSTR → Flash', run: () => window.SPACE_AMR_FLOWSHEET?.openModal() },
+      { id: 'pro:python',    icon: '🐍', title: 'In-Browser Python Lab (Pyodide WASM)', sub: 'Lazy-loaded Python runtime', run: () => window.SPACE_AMR_PYLAB?.openModal() },
+      { id: 'pro:solver',    icon: '🧮', title: 'Step-by-Step Worked Problem Solver', sub: 'pH, Gibbs, Kinetics, LMTD, CSTR/PFR', run: () => window.SPACE_AMR_SOLVER?.openModal() },
+      { id: 'pro:formula',   icon: '🧪', title: 'Formula Lab (Molar Mass & Mass %)', sub: 'Nested brackets & hydrates parser', run: () => window.SPACE_AMR_STOICH?.openModal() },
+      { id: 'pro:prep',      icon: '⚗️', title: 'Solution Prep & Conc. Reagent Dilution', sub: 'HCl/H₂SO₄/NaOH, purity weighing, C₁V₁=C₂V₂', run: () => window.SPACE_AMR_PREP?.openModal() }
+    ].forEach(t => items.push({ ...t, type: 'Pro Tool' }));
+
     // 4. All 118 Periodic Table Elements
     if (typeof PT_DATA !== 'undefined' && Array.isArray(PT_DATA)) {
       PT_DATA.forEach(el => {
