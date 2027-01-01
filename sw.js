@@ -1,4 +1,4 @@
-const CACHE_NAME = 'space-amr-v16';
+const CACHE_NAME = 'space-amr-v20';
 const ASSETS = [
   './', './index.html', './404.html', './css/styles.css',
   './js/db-loader.js', './js/labs/math-core.js', './js/labs/math-pro.js',
