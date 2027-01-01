@@ -1,6 +1,6 @@
 # Space Amr
 
-**Version:** v1.2.2
+**Version:** v1.2.1
 
 **Live website:** [Open Space Amr](https://shrifamr.github.io/space-amr-chemistry-studio/)
 

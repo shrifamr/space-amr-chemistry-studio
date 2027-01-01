@@ -45,7 +45,7 @@
     .btn {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       border-radius: 9px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
     .btn:hover { background: var(--card-hover); border-color: #365070; }
     .btn-primary { background: linear-gradient(135deg, #0891b2, #059669); border-color: transparent; color: #fff; }
@@ -56,7 +56,7 @@
     .tab {
       background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border);
       border-radius: 9px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
     .tab:hover { color: var(--text); background: var(--card); }
     .tab.active {
@@ -347,7 +347,7 @@
       color: var(--text) !important;
       border-radius: 6px !important;
       box-shadow: none !important;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
     .btn:hover { background: #2d2c25 !important; border-color: #524f44 !important; }
     .btn-primary {
@@ -558,7 +558,7 @@ input[type="range"]::-webkit-slider-thumb {
   background: #8fb0d4;
   border: 2px solid #181815;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-  transition: transform 0.12s ease, background-color 0.12s ease;
+  transition: transform 0.12s ease, background 0.12s ease;
 }
 input[type="range"]::-webkit-slider-thumb:hover {
   transform: scale(1.15);
@@ -635,6 +635,11 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: none !important;
 }
 
+
+
+
+
+
 /* =========================================================
    BLUE + BLACK DARK MODE ON DEEP PURPLE GRADIENT BACKGROUND
    (Light mode stays fully synced via body.light-theme)
@@ -663,6 +668,7 @@ body {
     radial-gradient(ellipse 58% 48% at 72% 94%, rgba(109, 40, 217, 0.20), transparent 62%),
     linear-gradient(140deg, #150f26 0%, #231642 42%, #2b1a4d 72%, #131229 100%) !important;
   background-size: 100% 100% !important;
+  background-attachment: fixed !important;
   color: #eef2f7 !important;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -733,6 +739,7 @@ body.light-theme, body.light, [data-theme="light"] {
     radial-gradient(ellipse 65% 50% at 12% 4%, rgba(168, 148, 214, 0.22), transparent 62%),
     radial-gradient(ellipse 58% 48% at 88% 12%, rgba(96, 165, 250, 0.16), transparent 60%),
     linear-gradient(140deg, #f3f0f8 0%, #ebe7f3 52%, #f5f1f7 100%) !important;
+  background-attachment: fixed !important;
   color: #1e293b !important;
 }
 body.light-theme header, body.light-theme .card, body.light-theme .omni-bar, body.light-theme .omni-box,
@@ -914,7 +921,7 @@ body.light-theme .kpi:hover {
 /* Tactile buttons, chips & keyboard focus rings */
 .btn, .omni-chip, .cat-pill, .tab {
   border-radius: 10px !important;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease !important;
 }
 .btn:active, .omni-chip:active, .cat-pill:active, .tab:active {
   transform: scale(0.985);
@@ -1068,6 +1075,7 @@ body.light-theme .pt-detail {
   overflow-wrap: normal !important;
 }
 
+
 /* High-contrast VSEPR element & lone-pair legend pills (Dark + Light Mode) */
 #vseprLegend .vsepr-pill {
   display: inline-flex; align-items: center; gap: 6px;
@@ -1098,18 +1106,4 @@ body.light-theme #vseprLegend .vsepr-pill i {
 body.light-theme #vseprLegend .vsepr-lp-pill {
   background: #e0f2fe !important; color: #0369a1 !important;
   border: 1px solid rgba(3, 105, 161, 0.35) !important;
-}
-
-/* =========================================================
-   SMOOTH SCROLL & PAINT ISOLATION PATCH
-   ========================================================= */
-@media (max-width: 900px), (prefers-reduced-motion: reduce) {
-  header, .card, .omni-box, .omni-bar, .sidebar-rail, .sidebar, aside {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-}
-.panel:not(.active) {
-  content-visibility: auto;
-  contain-intrinsic-size: 600px;
 }
