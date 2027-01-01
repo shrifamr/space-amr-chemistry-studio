@@ -3,34 +3,35 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Space Amr — Offline Chemical Database</title>
+  <title>Space Amr — Hybrid Chemical Database (Offline + Live PubChem)</title>
   <style>
-    :root { --bg:#121210; --card:#1b1b18; --text:#f0eee9; --muted:#a8a49c; --accent:#6c8eb5; --border:#2e2d28; }
+    :root { --bg:#12131a; --card:#1b1d26; --text:#eef2f7; --muted:#9aa7b8; --accent:#3b82f6; --border:rgba(96,165,250,0.2); }
     @media (prefers-color-scheme: light) {
-      :root { --bg:#f5f2eb; --card:#ffffff; --text:#1c1b18; --muted:#5c5850; --accent:#3c5f87; --border:#ded9ce; }
+      :root { --bg:#f3f0f8; --card:#ffffff; --text:#1e293b; --muted:#526277; --accent:#2563eb; --border:rgba(30,41,59,0.14); }
     }
     *{box-sizing:border-box}
     body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-    header{max-width:1080px;margin:0 auto;padding:22px 20px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
-    main{max-width:1080px;margin:0 auto;padding:20px 20px 56px}
-    a.btn, button.tab{border:1px solid var(--border);background:var(--card);color:var(--text);padding:7px 13px;border-radius:8px;text-decoration:none;font-size:12.5px;font-weight:600;cursor:pointer}
-    a.btn.primary, button.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-    input.search{width:100%;max-width:360px;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px}
+    header{max-width:1120px;margin:0 auto;padding:22px 20px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+    main{max-width:1120px;margin:0 auto;padding:20px 20px 60px}
+    a.btn, button.tab, button.btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:7px 13px;border-radius:8px;text-decoration:none;font-size:12.5px;font-weight:600;cursor:pointer}
+    a.btn.primary, button.tab.active, button.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    input.search{width:100%;max-width:380px;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px}
     .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:14px 0}
     .table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px}
     table{width:100%;border-collapse:collapse;font-size:12.5px}
     th,td{padding:9px 11px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
     th{color:var(--accent);font-size:11.5px;text-transform:uppercase;letter-spacing:0.04em}
-    .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;background:rgba(108,142,181,0.18);margin-right:4px}
+    .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;background:rgba(59,130,246,0.16);margin-right:4px}
     .danger{background:rgba(239,68,68,0.22);color:#f87171}
     .caution{background:rgba(245,158,11,0.22);color:#fbbf24}
+    .live-box{margin:14px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--accent);background:var(--card);display:none}
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1 style="margin:0;font-size:21px;">Offline Chemical &amp; Process Database</h1>
-      <div style="font-size:12.5px;color:var(--muted);">Searchable data served directly from <code>data/*.json</code></div>
+      <h1 style="margin:0;font-size:21px;">Hybrid Chemical &amp; Process Database</h1>
+      <div style="font-size:12.5px;color:var(--muted);">100 Offline Core Compounds + Live <strong>PubChem API (100M+ Compounds)</strong> with Auto-Cache</div>
     </div>
     <div style="display:flex;gap:8px;">
       <a class="btn" href="./guide.html">📖 Docs</a>
@@ -40,19 +41,34 @@
   <main>
     <div class="toolbar">
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="tab active" data-ds="compounds">Compounds</button>
+        <button class="tab active" data-ds="compounds">Compounds (Local + Cached)</button>
         <button class="tab" data-ds="fluids">Engineering Fluids</button>
         <button class="tab" data-ds="spectra">IR / ¹H-NMR Bands</button>
         <button class="tab" data-ds="compat">Safety Matrix</button>
       </div>
-      <input class="search" id="dbSearch" placeholder="Search name, formula, CAS, group..." />
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <input class="search" id="dbSearch" placeholder="Search name, formula, CAS, or any chemical..." />
+        <button class="btn primary" id="pubchemBtn" title="Search 100M+ compounds live on PubChem">🌐 Search PubChem</button>
+      </div>
     </div>
+    <div id="liveBox" class="live-box"></div>
     <div id="dbCount" style="font-size:12px;color:var(--muted);margin-bottom:8px;">Loading offline JSON…</div>
     <div class="table-wrap"><table id="dbTable"></table></div>
   </main>
   <script>
-    const DB = {};
+    const DB = { compounds: [], fluids: [], spectra: { ir_bands_cm1: [], nmr_shifts_ppm: [] }, compat: [] };
+    const CACHE_KEY = 'spaceAmrPubChemCache';
     let mode = 'compounds';
+
+    function getCached() {
+      try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '[]'); } catch { return []; }
+    }
+    function saveCached(item) {
+      const list = getCached().filter(x => x.name.toLowerCase() !== item.name.toLowerCase());
+      list.unshift(item);
+      localStorage.setItem(CACHE_KEY, JSON.stringify(list.slice(0, 200)));
+    }
+
     async function init() {
       const files = {
         compounds: '../data/compounds.json',
@@ -66,15 +82,23 @@
       }
       render();
     }
+
+    function allCompounds() {
+      const cached = getCached();
+      const names = new Set(DB.compounds.map(c => c.name.toLowerCase()));
+      return [...cached.filter(c => !names.has(c.name.toLowerCase())), ...DB.compounds];
+    }
+
     function render() {
       const q = (document.getElementById('dbSearch').value || '').toLowerCase().trim();
       const tbl = document.getElementById('dbTable');
       const cnt = document.getElementById('dbCount');
       let rows = [], head = [];
       if (mode === 'compounds') {
-        head = ['Name', 'Formula', 'CAS', 'MW', 'BP (°C)', 'Density', 'pKa', 'Category', 'Hazards'];
-        rows = DB.compounds.filter(c => JSON.stringify(c).toLowerCase().includes(q)).map(c =>
-          `<tr><td><strong>${c.name}</strong></td><td><code>${c.formula}</code></td><td>${c.cas}</td><td>${c.mw}</td><td>${c.bp_c ?? '—'}</td><td>${c.density ?? '—'}</td><td>${c.pka ?? '—'}</td><td><span class="badge">${c.category}</span></td><td>${(c.hazards||[]).map(h=>`<span class="badge caution">${h}</span>`).join('') || '—'}</td></tr>`
+        const src = allCompounds();
+        head = ['Name', 'Formula', 'CAS / CID', 'MW', 'BP (°C)', 'LogP / TPSA', 'Category', 'Source'];
+        rows = src.filter(c => JSON.stringify(c).toLowerCase().includes(q)).map(c =>
+          `<tr><td><strong>${c.name}</strong></td><td><code>${c.formula || '—'}</code></td><td>${c.cas || (c.cid ? 'CID ' + c.cid : '—')}</td><td>${c.mw ?? '—'}</td><td>${c.bp_c ?? '—'}</td><td>${c.logp !== undefined ? c.logp + ' / ' + (c.tpsa ?? '—') : (c.pka ?? '—')}</td><td><span class="badge">${c.category || 'PubChem'}</span></td><td>${c.cid ? '<span class="badge">Cached Live</span>' : 'Offline Core'}</td></tr>`
         );
       } else if (mode === 'fluids') {
         head = ['Fluid', 'ρ (kg/m³)', 'μ (Pa·s)', 'Cp (J/kg·K)', 'k (W/m·K)', 'Pr', 'BP (°C)'];
@@ -96,16 +120,65 @@
           `<tr><td><strong>${x.a}</strong></td><td><strong>${x.b}</strong></td><td><span class="badge ${x.level==='DANGER'?'danger':'caution'}">${x.level}</span></td><td style="white-space:normal">${x.note}</td></tr>`
         );
       }
-      cnt.textContent = `${rows.length} matching records`;
+      cnt.textContent = `${rows.length} matching records` + (mode === 'compounds' ? ` (${getCached().length} auto-cached from PubChem)` : '');
       tbl.innerHTML = `<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>`;
     }
+
+    async function searchPubChem() {
+      const q = (document.getElementById('dbSearch').value || '').trim();
+      const box = document.getElementById('liveBox');
+      if (!q) { box.style.display = 'block'; box.innerHTML = 'Type any compound name (e.g. <strong>Vanillin</strong>, <strong>Paclitaxel</strong>, <strong>Dopamine</strong>) first.'; return; }
+      box.style.display = 'block';
+      box.innerHTML = `Querying live PubChem database for <strong>${q}</strong>…`;
+      try {
+        const props = 'IUPACName,MolecularFormula,MolecularWeight,CanonicalSMILES,XLogP,HBondDonorCount,HBondAcceptorCount,TPSA';
+        const url = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(q)}/property/${props}/JSON`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Compound not found on PubChem');
+        const json = await res.json();
+        const p = json.PropertyTable.Properties[0];
+        const rec = {
+          name: q.charAt(0).toUpperCase() + q.slice(1),
+          cid: p.CID,
+          formula: p.MolecularFormula,
+          mw: Number(p.MolecularWeight),
+          smiles: p.CanonicalSMILES,
+          logp: p.XLogP,
+          tpsa: p.TPSA,
+          hbd: p.HBondDonorCount,
+          hba: p.HBondAcceptorCount,
+          category: 'PubChem Live',
+          hazards: []
+        };
+        saveCached(rec);
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
+            <div><strong style="font-size:15px;">${rec.name}</strong> (CID <code>${rec.cid}</code>) · <code>${rec.formula}</code> · MW <strong>${rec.mw}</strong></div>
+            <a class="btn primary" target="_blank" rel="noopener" href="https://pubchem.ncbi.nlm.nih.gov/compound/${rec.cid}">Open Full PubChem Record ↗</a>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+            IUPAC: ${p.IUPACName || '—'}<br/>
+            SMILES: <code>${rec.smiles || '—'}</code><br/>
+            XLogP: ${rec.logp ?? '—'} | TPSA: ${rec.tpsa ?? '—'} Å² | HBD/HBA: ${rec.hbd ?? '—'}/${rec.hba ?? '—'}<br/>
+            <strong style="color:#10b981;">✓ Saved automatically to your local offline cache!</strong>
+          </div>`;
+        mode = 'compounds';
+        document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.ds === 'compounds'));
+        render();
+      } catch (err) {
+        box.innerHTML = `Could not fetch from PubChem: ${err.message}. (Requires internet connection.)`;
+      }
+    }
+
     document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
       mode = btn.dataset.ds;
       document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
       render();
     }));
     document.getElementById('dbSearch').addEventListener('input', render);
-    init().catch(() => { document.getElementById('dbCount').textContent = 'Run via a local server (python3 -m http.server 8000) or GitHub Pages to load data/*.json.'; });
+    document.getElementById('dbSearch').addEventListener('keydown', e => { if (e.key === 'Enter') searchPubChem(); });
+    document.getElementById('pubchemBtn').addEventListener('click', searchPubChem);
+    init().catch(() => { document.getElementById('dbCount').textContent = 'Run via HTTP server or GitHub Pages to load data/*.json.'; });
   </script>
 </body>
 </html>

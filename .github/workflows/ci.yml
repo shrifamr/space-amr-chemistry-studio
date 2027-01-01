@@ -10,3 +10,7 @@ jobs:
           node-version: '20'
       - run: node tests/smoke_test.js
       - run: node tests/math_test.js
+      - run: node tests/mol_io_test.js
+      - run: node tests/math_pro_test.js
+      - run: node tests/process_thermo_test.js
+      - run: node tests/safety_reports_test.js

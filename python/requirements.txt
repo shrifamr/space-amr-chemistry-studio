@@ -1,0 +1,37 @@
+# Space Amr — Python Chemistry & Chemical Engineering Companion Stack
+# Install with: pip install -r python/requirements.txt
+# (Optional companion tools for local Jupyter/CLI workflows; the web app runs 100% offline in the browser.)
+
+# Core Numerical, Symbolic & Data Science
+numpy>=1.26
+scipy>=1.11
+sympy>=1.12
+pandas>=2.1
+matplotlib>=3.8
+
+# Cheminformatics, Molecules & 3D Structures (VSEPR, 2D Draw, SMILES)
+rdkit>=2023.9
+pubchempy>=1.0.4
+py3Dmol>=2.0
+ase>=3.22
+
+# Thermodynamics, Steam Tables & Process Engineering (HX, Pipe Flow, Real Gas, VLE, Distillation)
+CoolProp>=6.5
+iapws>=1.5
+thermo>=0.2
+chemicals>=1.1
+cantera>=3.0
+
+# Reaction Chemistry, Kinetics, Equilibria & Balancing (OmniSolver, Balancer, Titration)
+chempy>=0.9
+
+# Biochemistry & Materials Science (Enzyme Kinetics, Polymer & Crystal XRD)
+biopython>=1.81
+pymatgen>=2024.1
+
+# Advanced Research, Quantum, MD, Optimization & Strict Units
+pyscf>=2.4
+openbabel-wheel>=3.1
+MDAnalysis>=2.6
+pyomo>=6.7
+pint>=0.23

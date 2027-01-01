@@ -1,5 +1,7 @@
 # Space Amr
 
+**Version:** v1.1.0
+
 **Live website:** [Open Space Amr](https://shrifamr.github.io/space-amr-chemistry-studio/)
 
 ![Space Amr Banner](preview.svg)
@@ -52,3 +54,7 @@ python3 -m http.server 8000
 ```bash
 node tests/smoke_test.js
 ```
+
+## Python Companion Ecosystem
+
+See [`python/README.md`](python/README.md) and [`python/requirements.txt`](python/requirements.txt) for the full mapping of open-source Python chemistry libraries (`rdkit`, `CoolProp`, `iapws`, `cantera`, `chempy`, `thermo`, `ase`, `pymatgen`, `biopython`, `scipy`, `sympy`) to Space Amr's 32 labs.
