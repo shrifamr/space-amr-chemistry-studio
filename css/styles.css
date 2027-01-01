@@ -676,9 +676,11 @@ header, .card, .omni-bar, .omni-box, .sidebar, .sidebar-rail, aside {
   background: rgba(12, 14, 18, 0.92) !important;
   border-color: rgba(96, 165, 250, 0.16) !important;
   color: #eef2f7 !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38) !important;
+}
+header {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .kpi {
   background: rgba(18, 22, 30, 0.85) !important;
@@ -1106,4 +1108,10 @@ body.light-theme #vseprLegend .vsepr-pill i {
 body.light-theme #vseprLegend .vsepr-lp-pill {
   background: #e0f2fe !important; color: #0369a1 !important;
   border: 1px solid rgba(3, 105, 161, 0.35) !important;
+}
+
+@media (max-width: 760px) {
+  body {
+    background-attachment: scroll !important;
+  }
 }

@@ -33,14 +33,16 @@
       border: none !important;
     }
     body.light-theme header,
-    body.light-theme .card,
     body.light-theme .omni-box,
     body.light-theme .omni-bar,
     body.light-theme .sidebar-rail,
     body.light-theme .sidebar {
-      background: rgba(255, 255, 255, 0.78) !important;
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+    }
+    body.light-theme .card {
+      background: rgba(255, 255, 255, 0.96) !important;
     }
     header, .omni-box, .omni-bar, .app-shell, .layout, .sidebar-rail, main, .main-stage, .panel {
       position: relative;
@@ -50,10 +52,12 @@
   document.head.appendChild(style);
 
   const ctx = cv.getContext('2d');
-  let w = 0, h = 0, dpr = 1, raf = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const frameInterval = 1000 / 30;
+  let w = 0, h = 0, dpr = 1, raf = null, lastFrame = 0;
 
   function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = Math.min(1.5, window.devicePixelRatio || 1);
     w = window.innerWidth; h = window.innerHeight;
     cv.width = w * dpr; cv.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -63,7 +67,8 @@
 
   const SHAPES = ['hex', 'hex2', 'water', 'atom', 'bubble', 'chain'];
   const COLORS = ['rgba(37,99,235,', 'rgba(109,40,217,', 'rgba(14,116,144,'];
-  const items = Array.from({ length: 26 }, (_, i) => ({
+  const itemCount = window.matchMedia('(max-width: 760px)').matches ? 8 : 14;
+  const items = Array.from({ length: itemCount }, (_, i) => ({
     kind: SHAPES[i % SHAPES.length],
     x: Math.random() * (w || 1280),
     y: Math.random() * (h || 800),
@@ -92,12 +97,17 @@
     }
   }
 
-  function drawFrame() {
-    if (!document.body.classList.contains('light-theme')) {
+  function drawFrame(now = 0) {
+    if (!document.body.classList.contains('light-theme') || document.hidden || reducedMotion.matches) {
       ctx.clearRect(0, 0, w, h);
       raf = null;
       return;
     }
+    if (now - lastFrame < frameInterval) {
+      raf = requestAnimationFrame(drawFrame);
+      return;
+    }
+    lastFrame = now;
     ctx.clearRect(0, 0, w, h);
     ctx.lineWidth = 2.0;
     ctx.lineCap = 'round';
@@ -150,14 +160,26 @@
   }
 
   function sync() {
-    if (document.body.classList.contains('light-theme')) {
-      if (!raf) raf = requestAnimationFrame(drawFrame);
+    const shouldRun = document.body.classList.contains('light-theme') &&
+      !document.hidden && !reducedMotion.matches;
+    if (shouldRun) {
+      if (!raf) {
+        lastFrame = 0;
+        raf = requestAnimationFrame(drawFrame);
+      }
     } else if (raf) {
-      cancelAnimationFrame(raf); raf = null;
+      cancelAnimationFrame(raf);
+      raf = null;
       ctx.clearRect(0, 0, w, h);
     }
   }
   const obs = new MutationObserver(sync);
   obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', sync);
+  if (typeof reducedMotion.addEventListener === 'function') {
+    reducedMotion.addEventListener('change', sync);
+  } else if (typeof reducedMotion.addListener === 'function') {
+    reducedMotion.addListener(sync);
+  }
   sync();
 })();

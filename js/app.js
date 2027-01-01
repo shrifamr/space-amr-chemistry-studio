@@ -76,6 +76,7 @@ const I18N = {
         document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
         document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${activeTab}`));
         redrawActive();
+        syncVseprSpinLoop();
       };
     });
 
@@ -1625,6 +1626,7 @@ const I18N = {
 
     let vseprRotX = 0.35, vseprRotY = 0.55, vseprSpin = true, vseprShowLp = true, vseprShowLbl = true;
     let vseprDrag = false, vseprLastX = 0, vseprLastY = 0;
+    let vseprSpinRaf = null, lastVseprSpinFrame = 0;
 
     function populateVseprList() {
       const sel = document.getElementById("vseprSelect");
@@ -1763,7 +1765,7 @@ const I18N = {
     if (vSrch) vSrch.oninput = populateVseprList;
     if (vStyle) vStyle.onchange = drawVsepr;
     if (vZoom) vZoom.oninput = drawVsepr;
-    if (document.getElementById("vseprSpinBtn")) document.getElementById("vseprSpinBtn").onclick = () => { vseprSpin = !vseprSpin; };
+    if (document.getElementById("vseprSpinBtn")) document.getElementById("vseprSpinBtn").onclick = () => { vseprSpin = !vseprSpin; syncVseprSpinLoop(); };
     if (document.getElementById("vseprLpBtn")) document.getElementById("vseprLpBtn").onclick = e => {
       vseprShowLp = !vseprShowLp; e.target.textContent = `💧 Lone Pairs: ${vseprShowLp ? "ON" : "OFF"}`; drawVsepr();
     };
@@ -1911,13 +1913,30 @@ const I18N = {
     if (cbSaveBtn) cbSaveBtn.onclick = () => buildCustomVseprMol(true);
 
     populateVseprList();
-    if (typeof requestAnimationFrame === "function") {
-      const spinLoop = () => {
-        if (activeTab === "vsepr" && vseprSpin && !vseprDrag) { vseprRotY += 0.008; drawVsepr(); }
-        requestAnimationFrame(spinLoop);
-      };
-      requestAnimationFrame(spinLoop);
+    function spinVseprFrame(now) {
+      vseprSpinRaf = null;
+      if (activeTab !== "vsepr" || !vseprSpin || document.hidden) return;
+      if (!vseprDrag && now - lastVseprSpinFrame >= 1000 / 30) {
+        lastVseprSpinFrame = now;
+        vseprRotY += 0.008;
+        drawVsepr();
+      }
+      vseprSpinRaf = requestAnimationFrame(spinVseprFrame);
     }
+    function syncVseprSpinLoop() {
+      if (typeof requestAnimationFrame !== "function") return;
+      if (activeTab !== "vsepr" || !vseprSpin || document.hidden) {
+        if (vseprSpinRaf !== null) cancelAnimationFrame(vseprSpinRaf);
+        vseprSpinRaf = null;
+        return;
+      }
+      if (vseprSpinRaf === null) {
+        lastVseprSpinFrame = 0;
+        vseprSpinRaf = requestAnimationFrame(spinVseprFrame);
+      }
+    }
+    document.addEventListener("visibilitychange", syncVseprSpinLoop);
+    syncVseprSpinLoop();
 
     // ---------- 21. McCABE-THIELE DISTILLATION SIMULATOR ----------
     function drawDistill() {
