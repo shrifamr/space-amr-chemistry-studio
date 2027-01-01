@@ -1,9 +1,5 @@
 # Space Amr
 
-**Version:** v1.2.0
-
-**Live website:** [Open Space Amr](https://shrifamr.github.io/space-amr-chemistry-studio/)
-
 ![Space Amr Banner](preview.svg)
 
 An offline-first **Chemistry & Chemical Engineering Studio** featuring **32 live interactive labs**, OmniSolver Pro, 3D VSEPR Studio, 2D Structure & SMILES Editor, OriginLab-style Curve Fitting, MestReNova-style FT-IR/¹H-NMR Pro, and Aspen-style Scenario Optimization — engineered as a clean, modular multi-file web app ready for GitHub Pages.
