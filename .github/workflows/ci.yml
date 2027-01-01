@@ -24,3 +24,5 @@ jobs:
         node tests/stoich_engine_test.js
         node tests/lab_prep_test.js
         node tests/pwa_audit_test.js
+        node tests/buffer_units_test.js
+        node tests/exam_drill_test.js

@@ -30,6 +30,6 @@ const seen = new Set(), dups = [];
 for (const id of ids) { if (seen.has(id)) dups.push(id); seen.add(id); }
 assert.strictEqual(dups.length, 0, `Duplicate HTML IDs: ${dups.join(', ')}`);
 const panels = [...html.matchAll(/id="panel-([^"]+)"/g)].length;
-assert(panels >= 32, `Expected >= 32 lab panels, found ${panels}`);
+assert(panels >= 31, `Expected >= 31 lab panels, found ${panels}`);
 
 console.log(`PASS: ${required.length} files | ${panels} labs | ${compounds.length} compounds | ${fluids.length} fluids | ${compat.length} safety rules | 0 duplicate IDs`);

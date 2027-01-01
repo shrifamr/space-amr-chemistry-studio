@@ -3063,8 +3063,7 @@ const I18N = {
       pathway:   { en: "📈 Reaction Pathway",      ar: "📈 منحنى طاقة التفاعل" },
       hxflow:    { en: "🔥 HX & Pipe Flow",        ar: "🔥 المبادل وتدفق المواسير" },
       irnmr:     { en: "🔬 IR / NMR Analyzer",     ar: "🔬 محلل أطياف IR / NMR" },
-      quiz:      { en: "🏆 Pro Challenge",         ar: "🏆 تحدي الكيمياء" },
-      biochem:   { en: "🧬 Enzyme Kinetics",       ar: "🧬 حركية الإنزيمات" },
+biochem:   { en: "🧬 Enzyme Kinetics",       ar: "🧬 حركية الإنزيمات" },
       phasediag: { en: "🧊 Phase Diagram",         ar: "🧊 مخطط الطور P–T" },
       materials: { en: "📦 Polymer & Crystal",     ar: "📦 بوليمرات وبلورات" },
       bench:     { en: "🛡 Bench Prep & Safety",   ar: "🛡 تحضير وأمان المعمل" }

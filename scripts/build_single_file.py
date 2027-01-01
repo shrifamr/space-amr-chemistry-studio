@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Space Amr v1.2 — Automated Repository Verification & Single-File Check."""
+"""Space Amr v4.1.0 — Automated Repository Verification & Single-File Check."""
 import os, json, subprocess, sys
 
 def main():
@@ -14,7 +14,7 @@ def main():
             if r.returncode != 0:
                 print(r.stderr, file=sys.stderr)
                 sys.exit(r.returncode)
-    print("OK: Space Amr v1.2 verification complete (118 elements + all JS test suites green).")
+    print("OK: Space Amr v4.1.0 verification complete (118 elements + all JS test suites green).")
 
 if __name__ == "__main__":
     main()

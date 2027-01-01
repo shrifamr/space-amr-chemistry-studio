@@ -59,10 +59,21 @@
 
     // 3b. v2.0–v2.3 Pro Suite Tools
     [
+      { id: 'pro:analytical', icon: '🧪', title: 'Analytical Suite (Titration, HPLC/GC, Ksp)', sub: 'pH curves, chromatographic Rs & common ion Ksp', cat: 'Pro', run: () => window.SPACE_AMR_ANALYTICAL?.openModal() },
+      { id: 'pro:proc4', icon: '⚙️', title: 'Thermo, VLE Txy & Pipe ΔP Pro', sub: 'ΔG(T) Van t Hoff, Antoine Txy & Colebrook pump power', cat: 'Pro', run: () => window.SPACE_AMR_PROC4?.openModal() },
+      { id: 'pro:sds4', icon: '🛡️', title: 'SDS Safety Cards & Full Session Report', sub: 'GHS hazards, PPE, first aid & full HTML/PDF export', cat: 'Pro', run: () => window.SPACE_AMR_SAFETY4?.openModal() },
+      { id: 'pro:mathbe', icon: '⚖️', title: 'Math & Equation Engine (Offline Backend)', sub: 'Exact equation balancer, RK4 ODE, root & linear algebra', cat: 'Pro', run: () => window.SPACE_AMR_MATH_BACKEND?.openModal() },
+      { id: 'pro:fitter', icon: '📈', title: 'Curve Fitter Studio (Free OriginLab)', sub: 'Linear, Quad, Exp, Power regression, R² & SVG', cat: 'Pro', run: () => window.SPACE_AMR_FIT?.openModal() },
+      { id: 'pro:distill', icon: '🗼', title: 'McCabe-Thiele Distillation (Free Aspen)', sub: 'Rmin, Fenske Nmin, theoretical stages & SVG', cat: 'Pro', run: () => window.SPACE_AMR_DISTILL?.openModal() },
+      { id: 'pro:mseln', icon: '🧾', title: 'Mass Spec & ELN Pro (Free Benchling)', sub: 'Isotope MS M/M+1/M+2 & Printable Lab Notebook', cat: 'Pro', run: () => window.SPACE_AMR_MSELN?.openModal() },
+      { id: 'pro:spectra', icon: '📡', title: 'IR & 1H NMR Studio (Free MestReNova)', sub: 'FT-IR transmittance & NMR n+1 multiplet simulator', cat: 'Pro', run: () => window.SPACE_AMR_SPECTRA?.openModal() },
+      { id: 'pro:rhx', icon: '🔥', title: 'Reactor & HX Pro (Free HYSYS / HTRI)', sub: 'CSTR/PFR Levenspiel plot & HX LMTD sizing', cat: 'Pro', run: () => window.SPACE_AMR_REACTOR_HX?.openModal() },
       { id: 'pro:flowsheet', icon: '🏭', title: 'Process Flowsheet & Peng–Robinson EOS', sub: 'Feed → Pump → HX → CSTR → Flash', run: () => window.SPACE_AMR_FLOWSHEET?.openModal() },
       { id: 'pro:python',    icon: '🐍', title: 'In-Browser Python Lab (Pyodide WASM)', sub: 'Lazy-loaded Python runtime', run: () => window.SPACE_AMR_PYLAB?.openModal() },
       { id: 'pro:solver',    icon: '🧮', title: 'Step-by-Step Worked Problem Solver', sub: 'pH, Gibbs, Kinetics, LMTD, CSTR/PFR', run: () => window.SPACE_AMR_SOLVER?.openModal() },
       { id: 'pro:formula',   icon: '🧪', title: 'Formula Lab (Molar Mass & Mass %)', sub: 'Nested brackets & hydrates parser', run: () => window.SPACE_AMR_STOICH?.openModal() },
+      { id: 'pro:drill',     icon: '🧠', title: 'Fundamental Constants Reference', sub: 'R, N_A, F, h, k_B, σ, Kw, STP', run: () => window.SPACE_AMR_DRILL?.openModal() },
+      { id: 'pro:buffer',    icon: '🧫', title: 'Buffer Designer & Unit Converter', sub: 'Henderson–Hasselbalch, Pressure/Temp/Energy/Flow', run: () => window.SPACE_AMR_BUFFER?.openModal() },
       { id: 'pro:prep',      icon: '⚗️', title: 'Solution Prep & Conc. Reagent Dilution', sub: 'HCl/H₂SO₄/NaOH, purity weighing, C₁V₁=C₂V₂', run: () => window.SPACE_AMR_PREP?.openModal() }
     ].forEach(t => items.push({ ...t, type: 'Pro Tool' }));
 

@@ -145,8 +145,7 @@
       <button class="tab" data-tab="pathway" data-cat="physical">📈 Reaction Pathway</button>
       <button class="tab" data-tab="hxflow" data-cat="industrial">🔥 HX &amp; Pipe Flow</button>
       <button class="tab" data-tab="irnmr" data-cat="organic">🔬 IR / NMR Analyzer</button>
-      <button class="tab" data-tab="quiz" data-cat="reference">🏆 Pro Challenge</button>
-      <button class="tab" data-tab="biochem" data-cat="analytical">🧬 Enzyme Kinetics</button>
+<button class="tab" data-tab="biochem" data-cat="analytical">🧬 Enzyme Kinetics</button>
       <button class="tab" data-tab="phasediag" data-cat="physical">🧊 Phase Diagram</button>
       <button class="tab" data-tab="materials" data-cat="industrial">📦 Polymer &amp; Crystal</button>
       <button class="tab" data-tab="bench" data-cat="analytical">🛡 Bench Prep &amp; Safety</button>
@@ -930,28 +929,7 @@
       </div>
     </section>
 
-    <!-- 25. CHEMISTRY PRO CHALLENGE (GAMIFIED QUIZ) -->
-    <section class="panel" id="panel-quiz">
-      <div class="card" style="grid-column: 1 / -1;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
-          <h2 style="margin:0">Chemistry Pro Challenge</h2>
-          <div style="display:flex;gap:12px;align-items:center;font-size:13px;">
-            <span>Score: <strong id="qzScore" style="color:var(--accent)">0</strong></span>
-            <span>Streak: <strong id="qzStreak" style="color:#22c55e">0🔥</strong></span>
-            <span>Best: <strong id="qzBest" style="color:#f59e0b">0</strong></span>
-          </div>
-        </div>
-        <div id="qzQuestion" style="font-size:17px;font-weight:600;margin-bottom:14px;padding:14px;border-radius:10px;background:rgba(15,23,42,0.75);border:1px solid var(--border);">Click "New Question" to start!</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <input type="number" step="any" id="qzAnswer" placeholder="Enter your numeric answer…" style="max-width:240px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:#e2e8f0;font-size:14px;" />
-          <button class="btn btn-primary" id="qzCheckBtn">Check Answer</button>
-          <button class="btn" id="qzNextBtn">New Question</button>
-        </div>
-        <div id="qzFeedback" style="margin-top:12px;font-size:13px;line-height:1.6;"></div>
-      </div>
-    </section>
-
-    <!-- 26. BIOCHEMISTRY & ENZYME KINETICS (MICHAELIS-MENTEN) -->
+<!-- 26. BIOCHEMISTRY & ENZYME KINETICS (MICHAELIS-MENTEN) -->
     <section class="panel" id="panel-biochem">
       <div class="card">
         <h2>Michaelis–Menten Enzyme Kinetics</h2>
@@ -1312,28 +1290,39 @@
     </div>
   </div>
 
-  <script src="js/labs/math-core.js"></script>
+  <script src="js/labs/math-core.js" defer></script>
   <script src="js/db-loader.js"></script>
-  <script src="js/labs/mol-io.js"></script>
+  <script src="js/labs/mol-io.js" defer></script>
   <script src="js/app.js"></script>
-  <script src="js/labs/math-pro.js"></script>
-  <script src="js/labs/phase1-ui.js"></script>
-  <script src="js/labs/process-thermo.js"></script>
-  <script src="js/labs/phase2-ui.js"></script>
-  <script src="js/labs/safety-reports.js"></script>
-  <script src="js/labs/phase3-ui.js"></script>
-  <script src="js/labs/phase4-ui.js"></script>
-  <script src="js/labs/chem-bg.js"></script>
-  <script src="js/labs/ptable-pro.js"></script>
-<script src="js/labs/cmd-palette.js"></script>
-<script src="js/labs/ptable-v12.js"></script>
-<script src="js/labs/flowsheet-v2.js"></script>
-<script src="js/labs/pyodide-lab.js"></script>
-<script src="js/labs/step-solver.js"></script>
-<script src="js/labs/v2-dock.js"></script>
-<script src="js/labs/v2-polish.js"></script>
-<script src="js/labs/stoich-engine.js"></script>
-<script src="js/labs/lab-prep.js"></script>
-<script src="js/labs/dock-smooth.js"></script>
+  <script src="js/labs/math-pro.js" defer></script>
+  <script src="js/labs/phase1-ui.js" defer></script>
+  <script src="js/labs/process-thermo.js" defer></script>
+  <script src="js/labs/phase2-ui.js" defer></script>
+  <script src="js/labs/safety-reports.js" defer></script>
+  <script src="js/labs/phase3-ui.js" defer></script>
+  <script src="js/labs/phase4-ui.js" defer></script>
+  <script src="js/labs/chem-bg.js" defer></script>
+  <script src="js/labs/ptable-pro.js" defer></script>
+<script src="js/labs/cmd-palette.js" defer></script>
+<script src="js/labs/ptable-v12.js" defer></script>
+<script src="js/labs/flowsheet-v2.js" defer></script>
+<script src="js/labs/pyodide-lab.js" defer></script>
+<script src="js/labs/step-solver.js" defer></script>
+<script src="js/labs/v2-dock.js" defer></script>
+<script src="js/labs/v2-polish.js" defer></script>
+<script src="js/labs/stoich-engine.js" defer></script>
+<script src="js/labs/lab-prep.js" defer></script>
+<script src="js/labs/dock-smooth.js" defer></script>
+<script src="js/labs/thermo-buffer-lab.js" defer></script>
+<script src="js/labs/exam-drill.js" defer></script>
+  <script src="js/labs/curve-fitter.js" defer></script>
+  <script src="js/labs/distillation-lab.js" defer></script>
+  <script src="js/labs/ms-eln-lab.js" defer></script>
+  <script src="js/labs/spectra-lab.js" defer></script>
+  <script src="js/labs/reactor-hx-lab.js" defer></script>
+  <script src="js/labs/chem-math-backend.js" defer></script>
+  <script src="js/labs/analytical-suite.js" defer></script>
+  <script src="js/labs/process-suite-v4.js" defer></script>
+  <script src="js/labs/safety-report-v4.js" defer></script>
 </body>
 </html>

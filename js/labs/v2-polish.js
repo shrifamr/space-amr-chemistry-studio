@@ -44,6 +44,8 @@
       st.textContent = `
         body.light-theme #saFlowModal > div,
         body.light-theme #saPyModal > div,
+        body.light-theme #saDrillModal > div,
+        body.light-theme #saBufModal > div,
         body.light-theme #saPrepModal > div,
         body.light-theme #saStoichModal > div,
         body.light-theme #saSolveModal > div {
@@ -55,6 +57,8 @@
         body.light-theme #saFlowModal input,
         body.light-theme #saPyModal select,
         body.light-theme #saSolveModal select,
+        body.light-theme #saBufModal input,
+        body.light-theme #saBufModal select,
         body.light-theme #saPrepModal input,
         body.light-theme #saPrepModal select,
         body.light-theme #saStoichModal input,
@@ -63,6 +67,8 @@
           color: #0f172a !important;
           border-color: rgba(15, 23, 42, 0.22) !important;
         }
+        body.light-theme #bfOut,
+        body.light-theme #unOut,
         body.light-theme #prOut,
         body.light-theme #svOut {
           background: #f8fafc !important;
